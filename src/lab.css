@@ -1,0 +1,75 @@
+.labModes {display:flex;gap:5px;background:var(--track);padding:5px;border-radius:16px}
+.labModes button {flex:1;min-height:44px;border-radius:12px;color:var(--sub)}
+.labModes button[aria-pressed=true] {background:var(--paper);color:var(--deep);box-shadow:0 1px 5px #67341317}
+.labImage {display:block;flex:none;width:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:14px;background:var(--soft)}
+.labImage img {position:absolute;max-width:none;transform:scale(1.001)}
+.labCount {gap:8px;color:var(--sub)}
+.labCount b {white-space:nowrap;color:var(--ink)}
+.labCount small {text-align:right}
+.taskGrid .task a {padding:12px;min-width:0}
+.taskGrid .task .labImage {width:98px}
+.taskGrid .task h3 {margin:3px 0}
+.taskGrid .task small {font-weight:690}
+.taskGrid .task p {line-height:1.4}
+.brief {display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:10px 16px;background:var(--soft);border-radius:16px;padding:16px}
+.brief p {font-size:15px;line-height:1.45;margin-top:5px}
+.brief small,.submission small,.stepHelp small {display:block;color:var(--sub);line-height:1.45}
+.brief small {grid-column:1/-1}
+.guide .brief {margin-bottom:24px}
+.labStep {border-bottom:1px solid var(--line);padding:18px 0}
+.labStep .step {padding:0;border:none}
+.stepHelp {margin:4px 0 -6px 34px}
+.stepHelp summary,.submission summary,.paper summary {padding:10px 0;color:var(--deep);font-size:15px;min-height:44px}
+.stepHelp>div {display:flex;gap:14px;align-items:center;padding:4px 0 12px}
+.stepHelp .labImage {width:100px}
+.stepHelp p {font-size:15px}
+.stepHelp small {margin-top:5px}
+.submission {padding:8px 16px;background:var(--light);border-radius:14px;margin-top:18px}
+.submission label {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;line-height:1.45;padding:6px 0}
+.submission input {flex:none;width:20px;height:20px}
+.submission small {padding:10px 0}
+.compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare>p {grid-column:1/-1}
+.triplet {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.triplet strong {display:block;text-align:center;margin-top:8px;font-size:15px}
+.triplet>div:nth-child(2) strong {color:var(--success)}
+.recall,.mock {width:min(100%,720px);margin:0 auto}
+.recall h2 {margin:15px 0;font-size:21px}
+.mock .submission {padding:18px;margin-top:0}
+.mockWatch {background:var(--light);border-radius:16px;text-align:center;padding:18px}
+.mockWatch strong {color:var(--deep);font-size:36px;font-variant-numeric:tabular-nums}
+.mockWatch button {margin:12px auto 0}
+.mock .stage {padding-bottom:10px;gap:8px;border-bottom:1px solid var(--line)}
+.stage b {white-space:nowrap;color:var(--deep);font-variant-numeric:tabular-nums}
+.mock .recipe td {text-align:right}
+.mock .recipe td:first-child {text-align:left}
+@media(max-width:940px){
+  .compare {grid-template-columns:1fr}
+  .taskGrid .task .labImage {width:76px}
+  .brief {grid-template-columns:80px minmax(0,1fr)}
+}
+@media(max-width:540px){
+  .labModes {gap:2px;padding:4px}
+  .labModes button {font-size:14px}
+  .triplet {gap:5px}
+  .triplet strong {font-size:13px}
+  .brief {grid-template-columns:72px minmax(0,1fr);padding:12px;gap:10px;align-items:start}
+  .brief p,.stage,.stepHelp p {font-size:14px}
+  .brief small,.labCount small {font-size:12px}
+  .stepHelp {margin-left:31px}
+  .stepHelp>div {align-items:start;gap:10px}
+  .stepHelp .labImage {width:74px}
+  .taskGrid .task a {padding:10px}
+  .taskGrid .task p {font-size:13px}
+  .taskGrid .task h3 {font-size:16px}
+  .mockWatch strong {font-size:30px}
+}
+
+@media(min-height:600px){
+  .mockWatch.active {position:sticky;top:0;z-index:2;box-shadow:0 4px 12px #67341312;padding:10px}
+  .mockWatch.active strong {font-size:25px}
+  .mockWatch.active button {margin-top:4px;min-height:40px}
+  .mock :is(input,button,summary) {scroll-margin-block:150px 86px}
+}
+.paper>p {margin-bottom:14px}
+.mock .recipe input {flex:none;width:19px;height:19px}

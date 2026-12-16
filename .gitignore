@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/*
+!.cache/.gitignore
+.eido-runtime/
+*.local
+.env*
+*.tsbuildinfo

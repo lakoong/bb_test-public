@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bun" cx=".46" cy=".28" r=".72">
+      <stop stop-color="#ffdfa7"/>
+      <stop offset=".68" stop-color="#ffbd77"/>
+      <stop offset="1" stop-color="#ef914c"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-10 32 37)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 39C3 23 17 16 32 16s29 8 29 23c0 14-12 20-29 20S3 53 3 39Z"
+      fill="url(#bun)" stroke="#653318" stroke-width="3.5"/>
+    <path d="M39 18C36 14 30 11 31 6.7c1-4.4 6.5-4.4 9.1 2.1C41 .6 50 1 48 10c6.1-4.4 10.3 1.5 5.5 5.1C49.8 18 46 17 43 20Z"
+      fill="#83974c" stroke="#414a29" stroke-width="3.1"/>
+    <path d="M42 17.3 40.1 9m5 7 3-6.1" stroke="#414a29" stroke-width="2"/>
+    <path d="M12 30q3-5 10-7" fill="none" stroke="#ffe6b9" stroke-width="3"/>
+    <g fill="#ed805b"><ellipse cx="15.5" cy="46" rx="5.2" ry="3.6"/><ellipse cx="48.5" cy="46" rx="5.2" ry="3.6"/></g>
+    <g fill="#372015"><circle cx="21.5" cy="42" r="3.1"/><circle cx="42.5" cy="42" r="3.1"/></g>
+    <path d="M17 35q2-2 5-1.7M42 33.3q3-.3 5 1.7M28.5 47q3.5 3.7 7 0" stroke="#64321d" stroke-width="3" fill="none"/>
+  </g>
+</svg>
