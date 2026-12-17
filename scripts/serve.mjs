@@ -25,7 +25,7 @@ const appFiles = new Set([
   '/icon-512.png', '/bread.webp', '/oven-mascot.webp', '/pastry.webp', '/pretendard-license.txt', '/oven-note-qr.png',
   '/lab/p.webp', '/lab/b.webp', '/lab/states.webp', '/lab/process.webp', '/lab/extra.webp',
 ])
-const builtAsset = /^\/assets\/(?:index-[\w-]{8}\.(?:js|css)|PretendardVariable-[\w-]{8}\.woff2)$/
+const builtAsset = /^\/assets\/(?:index-[\w-]{8}\.(?:js|css)|OvenNoteSans-[\w-]{8}\.woff2)$/
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const types = new Map(Object.entries({
   '.html': 'text/html; charset=utf-8',

@@ -1,9 +1,10 @@
+/* Oven Note Sans is a Pretendard subset under SIL OFL 1.1 (public/pretendard-license.txt). */
 @font-face {
-  font-family: Pretendard;
+  font-family: "Oven Note Sans";
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  src: url('../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2');
+  src: url('./fonts/OvenNoteSans.woff2') format('woff2');
 }
 :root {
   --ink:#38231b; --body:#594236; --sub:#715c4e;
@@ -12,7 +13,7 @@
   --accent:#ae4816; --deep:#863711; --light:#fff0da; --honey:#f3cf98;
   --success:#306844; --success-bg:#edf6e9; --danger:#ac2c36; --danger-bg:#fff0ee;
   --radius:21px;
-  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Oven Note Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color:var(--ink); background:var(--bg); font-synthesis:none;
   -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; letter-spacing:-.025em;
 }

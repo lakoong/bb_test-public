@@ -81,7 +81,7 @@ async function drawCard({track, mode, score, correct, total}: Result) {
   if (!ctx) throw new Error('Canvas unavailable')
   function text(value:string, x:number, y:number, size:number, weight = 700, color = '#38231b') {
     ctx!.fillStyle = color
-    ctx!.font = weight + ' ' + size + 'px Pretendard, sans-serif'
+    ctx!.font = weight + ' ' + size + 'px "Oven Note Sans", sans-serif'
     ctx!.fillText(value, x, y)
   }
   ctx.fillStyle = '#ffebc6'

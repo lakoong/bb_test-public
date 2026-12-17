@@ -8,24 +8,51 @@ for (const size of [192,512]) {
   await sharp({create:{width:size,height:size,channels:3,background:'#ffeac9'}})
     .composite([{input:logo}]).png().toFile('dist/icon-' + size + '.png')
 }
-const hash = createHash('sha256')
-const files = []
+const digests = {}
 // Keep the original artwork in public without downloading it for offline study.
 const excluded = new Set(['sw.js', 'hero.webp', 'toast.svg'])
 for (const path of await readdir('dist', {recursive:true, withFileTypes:true})) {
   if (!path.isFile() || excluded.has(path.name)) continue
   const name = (path.parentPath + '/' + path.name).replaceAll('\\','/')
-  files.push(name.slice(5))
-  hash.update(name).update(await readFile(name))
+  digests[name.slice(5)] = createHash('sha256').update(await readFile(name)).digest('base64')
 }
+const files = Object.keys(digests).sort()
 const worker = `const prefix = 'oven-note:' + self.registration.scope + ':'
 const cacheName = prefix + '__VERSION__'
-const files = ${JSON.stringify(files)}
+const digests = ${JSON.stringify(digests, files, 2)}
+const files = Object.keys(digests)
 const scope = self.registration.scope
 const basePath = new URL(scope).pathname
-self.addEventListener('install', event => event.waitUntil(
-  caches.open(cacheName).then(cache => cache.addAll(files.map(file => new Request(new URL(file, scope),{cache:'reload'}))))
-))
+
+async function matches(response, file) {
+  if (!response || response.status !== 200 || response.redirected) return false
+  const bytes = await response.clone().arrayBuffer()
+  const hash = await crypto.subtle.digest('SHA-256', bytes)
+  return btoa(String.fromCharCode(...new Uint8Array(hash))) === digests[file]
+}
+
+async function prepare(file, previous) {
+  const url = new URL(file, scope).href
+  // Unversioned URLs can change between builds. Reuse only verified bytes.
+  for (const cache of previous) {
+    const saved = await cache.match(url)
+    if (await matches(saved, file)) return [url, saved]
+  }
+  // Reuse first-paint resources from the browser's HTTP cache, even if expired.
+  let response = await fetch(url, {cache:'force-cache'})
+  if (await matches(response, file)) return [url, response]
+  response = await fetch(url, {cache:'reload'})
+  if (!await matches(response, file)) throw new Error('Offline file mismatch: ' + file)
+  return [url, response]
+}
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const names = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== cacheName)
+  const previous = await Promise.all(names.map(key => caches.open(key)))
+  const entries = await Promise.all(files.map(file => prepare(file, previous)))
+  const cache = await caches.open(cacheName)
+  await Promise.all(entries.map(([url, response]) => cache.put(url, response)))
+})()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const names = await caches.keys()
   await Promise.all(names.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
@@ -50,6 +77,6 @@ self.addEventListener('fetch', event => {
     .catch(() => undefined).then(hit => hit || fetch(event.request)))
 })
 `
-const version = hash.update(worker).digest('hex').slice(0,16)
+const version = createHash('sha256').update(worker).digest('hex').slice(0,16)
 await writeFile('dist/sw.js', worker.replace('__VERSION__', version))
 console.log('Offline bundle', version, files.length, 'files')
