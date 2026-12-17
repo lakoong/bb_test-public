@@ -152,7 +152,7 @@ function History() {
 export function Records() {
   const { study, pool } = useStudy()
   const t = totals(study)
-  const count = Object.keys(study.marks).length
+  const count = pool.filter(q => study.marks[q.id]).length
   return <div className="stack">
     <section className="panel box"><h2>누적 학습 기록</h2>
       <div className="metrics tall">
@@ -167,7 +167,9 @@ export function Records() {
       <div className="stack">
         <section className="panel box">
           <div className="spread"><h2>필기 진도</h2><b className="accent">{count} / {pool.length}문제</b></div>
-          <p className="caption">한 번 이상 채점된 문제 수예요. 모의고사 미응답도 포함해요.</p>
+          <p className="caption">현재 문제 중 한 번 이상 채점한 수예요. 모의고사 미응답도 포함해요.</p>
+          {Object.keys(study.marks).length > count &&
+            <p className="caption">이전 문제는 누적 기록과 복습 노트에 남아 있어요.</p>}
           {Array.from(new Set(pool.map(q => q.category))).map(cat => {
             const qs = pool.filter(q => q.category === cat)
             const n = qs.filter(q => study.marks[q.id]).length
@@ -188,7 +190,7 @@ export function Records() {
 }
 
 export function Options({ close }: {close: () => void}) {
-  const { data, restore, track } = useStudy()
+  const { data, restore, track, pool } = useStudy()
   const dialog = useRef<HTMLDialogElement>(null)
   const [message, report] = useState('')
   useEffect(() => { dialog.current?.showModal() }, [])
@@ -231,7 +233,9 @@ export function Options({ close }: {close: () => void}) {
     <div role="status">{message}</div>
     <AccessSettings/>
     <h3>학습 자료</h3>
-    <p>필기 200문제는 AI로 만든 창작 연습문제입니다. 기출 연도와 회차가 없으며, 해설에 참고 자료를 표시합니다. 실기 안내는 2026년 공개문제를 바탕으로 정리했습니다. 품목 이미지는 AI로 만든 예시이며 시험에서는 당일 문제지와 감독위원의 지시를 따르세요.</p>
-    <a href={sources[track]} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 큐넷 공개문제<ExternalLink/></a>
+    <p>필기 {pool.length}문제는 큐넷 출제기준과 2022~2026년으로 표시된 복원 모의고사의 주제·유형을 참고해 AI로 만들었습니다. 상시 CBT 필기 문제는 비공개이며 모의고사의 유형별 문항 수는 오븐노트가 정했습니다.</p>
+    <a href={'https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=' + (track === 'p' ? '7892' : '7893') + '&jmInfoDivCcd=B0'} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 큐넷 출제기준<ExternalLink/></a>
+    <p>실기 안내는 2026년 공개문제를 바탕으로 정리했습니다. 품목 이미지는 AI로 만든 예시이며 시험에서는 당일 문제지와 감독위원의 지시를 따르세요.</p>
+    <a href={sources[track]} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 실기 공개문제<ExternalLink/></a>
   </dialog>
 }

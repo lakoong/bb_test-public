@@ -1,5 +1,9 @@
 import { pastry, pastrySources } from './data/pastry'
 import { bread, breadSources } from './data/bread'
+import { pastryExtra, pastryNext } from './data/pastryNext'
+import { breadExtra, breadNext } from './data/breadNext'
+import { breadSafety, pastrySafety, safetyExtra } from './data/safetyNext'
+import { breadMath, pastryMath } from './data/calculations'
 import { practical } from './data/practical'
 import { previous } from './data/revisions'
 import type { Item } from './types'
@@ -22,16 +26,28 @@ export type Question = {
   reviewed: string
 }
 
-function questions(items: Item[], references: Record<string, [string, string]>): Question[] {
+function questions(items: Item[], references: Record<string, [string, string]>, reviewed: string): Question[] {
   return items.map(([id, ref, category, prompt, correct, b, c, d, why]) => ({
     id, version: previous[id] ? 2 : 1, category, prompt, answers: [correct, b, c, d], why,
     origin: { kind: 'practice', year: null, round: null },
-    reference: references[ref], reviewed: '2026-12-15',
+    reference: references[ref], reviewed,
   }))
 }
 
-export const bank = { p: questions(pastry, pastrySources), b: questions(bread, breadSources) }
-export const byId = Object.fromEntries([...bank.p, ...bank.b].map(q => [q.id, q]))
+// Only this pool can start a new daily set, practice or mock exam.
+export const bank = {
+  p: questions([...pastryNext, ...pastrySafety, ...pastryMath],
+    {...pastrySources, ...pastryExtra, ...safetyExtra}, '2026-12-17'),
+  b: questions([...breadNext, ...breadSafety, ...breadMath],
+    {...breadSources, ...breadExtra, ...safetyExtra}, '2026-12-17'),
+}
+
+// Saved rows, bookmarks and past mistakes still refer to the original IDs and choices.
+const archived = [
+  ...questions(pastry, pastrySources, '2026-12-15'),
+  ...questions(bread, breadSources, '2026-12-15'),
+]
+export const byId = Object.fromEntries([...archived, ...bank.p, ...bank.b].map(q => [q.id, q]))
 
 // A selected index always refers to the choices shown at grading time.
 export function questionAt(id: string, version: number): Question {

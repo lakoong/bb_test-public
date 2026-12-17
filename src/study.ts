@@ -70,6 +70,19 @@ export function selectDaily(pool: Question[], study: Study, today: string, n: nu
   const limit = Math.ceil(n / 2)
   return [...due.slice(0, limit), ...fresh, ...due.slice(limit), ...later].slice(0, n)
 }
+// Each track contains three exams' worth of each category. Prefer unseen questions
+// and break ties randomly so a fresh learner can finish all three without repeats.
+export function selectMock(pool: Question[], study: Study) {
+  const groups = new Map<string, string[]>()
+  for (const { category, id } of shuffle(pool)) {
+    if (!groups.has(category)) groups.set(category, [])
+    groups.get(category)!.push(id)
+  }
+  const attempts = (id: string) => study.marks[id]?.attempts ?? 0
+  return [...groups.values()].flatMap(ids =>
+    ids.sort((a,b) => attempts(a) - attempts(b)).slice(0, ids.length / 3))
+}
+
 export function makeQuiz(type: Mode, ids: string[], now = Date.now()): Session {
   return {
     type, started: now, index: 0, done: false,

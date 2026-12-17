@@ -6,7 +6,7 @@
   <strong><a href="https://lakoong.github.io/bb_test-public/">Open app</a></strong> · <a href="_docs/Oven-Note-Education-v2.mp4">30s demo</a> · <a href="https://x.com/lakoongJJ/status/2133168091047817608">Watch on X</a>
 </p>
 
-**Oven Note** helps students prepare for Korea’s pastry and bread baking certification exams. Take a quiz on the way to class, then use the same phone to check ingredient weights and time each step at the workbench. The app is **in Korean**. Each track keeps its own progress and notes. No installation or account required.
+**Oven Note** is a free, Korean-language study app for Korea’s pastry and bread baking certification exams. [Take a quiz](https://lakoong.github.io/bb_test-public/#written) on the way to class, then [check ingredient weights and time each step](https://lakoong.github.io/bb_test-public/#practice) at the workbench. Each track keeps its own progress and notes. No installation or account required.
 
 ## Which meringue is overwhipped?
 
@@ -21,13 +21,15 @@ Open [practical training](https://lakoong.github.io/bb_test-public/#practice) an
 
 </details>
 
-## 200 practice questions and 40 practical tasks
+## 360 practice questions and 40 practical tasks
+
+Each track has **180 AI-written practice questions**. Starting with a fresh record, take three consecutive mock exams in the same track without practicing between them. Each exam gives you 60 different questions, so you cover the whole set without repeats. [See how the questions were written](#how-were-the-questions-written).
 
 [![Three mobile screens showing the daily quiz and weekly activity, an explanation of how proteins trap air in egg whites, and the bread task library.](_docs/study.png)](https://lakoong.github.io/bb_test-public/)
 
 | Where to start | What to try |
 | --- | --- |
-| [Home · 홈](https://lakoong.github.io/bb_test-public/) | Tap **문제 풀기** for 10 questions drawn from 100 per track. The quiz mixes new items with those due for review. Each answer comes with an explanation and a reference. |
+| [Home · 홈](https://lakoong.github.io/bb_test-public/) | Tap **문제 풀기** for 10 questions drawn from 180 per track. The quiz mixes new items with those due for review. Each answer comes with an explanation and a reference. |
 | [Written practice · 필기 학습](https://lakoong.github.io/bb_test-public/#written) | Pick a topic and how many questions to answer or take a 60-question, 60-minute mock exam. You can revise answers before submitting. 36 correct answers earn 60 points. |
 | [Review · 복습 노트](https://lakoong.github.io/bb_test-public/#review) | Retry missed questions. A correct answer clears an item from the list. Bookmarks stay until you remove them. |
 | [History · 학습 기록](https://lakoong.github.io/bb_test-public/#records) | Pick a date to see completed tasks and repeat mistakes, then retry just the questions missed that day. |
@@ -47,6 +49,7 @@ In [practical training](https://lakoong.github.io/bb_test-public/#practice), sel
 <details>
 <summary>Resuming a session, timing a task and reading your history</summary>
 
+- Updates preserve past mistakes, bookmarks and unfinished sets. Lifetime totals include earlier attempts. Progress covers only the 180 current questions in each track.
 - Each track can hold one written session and one review session at a time. Starting a replacement keeps graded results but discards unsubmitted mock exam answers.
 - The written exam clock keeps running when you close the tab. If time runs out, unanswered questions count as incorrect and the result is recorded at the deadline.
 - The practical timer includes weighing in the total time. The formula distinguishes initial weighing from ingredients weighed separately. Pause manually for the examiner’s check. There is no background alarm.
@@ -96,7 +99,19 @@ The server reads the built files in `dist/` at startup. Rebuild and restart afte
 
 The creator built Oven Note with GPT-6.3 Astra. [Watch the walkthrough on X](https://x.com/lakoongJJ/status/2133168091047817608) to see a quiz answer lead into a practical exercise.
 
-All 200 written questions are original AI-generated practice items. They have no past exam year or session number. The illustrations are AI-generated study examples. The practical guides draw on Q-Net’s published 2026 tasks for [pastry](https://www.q-net.or.kr/cst006.do?artlSeq=5250954&brdId=Q006&code=1204&id=cst00602) and [bread](https://www.q-net.or.kr/cst006.do?artlSeq=5250955&brdId=Q006&code=1204&id=cst00602). On exam day, follow the task sheet and examiner’s instructions.
+### How were the questions written?
+
+Oven Note is an independent, unofficial study app. [Q-Net does not publish the questions or answer keys for these computer-based exams.](https://www.q-net.or.kr/anc002.do?gSite=Q&id=anc00203)
+
+We reviewed Q-Net’s exam specifications and sampled 12 questions from each of ten reconstructed mock exams on ModuCBT, one per track for each year labeled 2022–2026. We used the topics and problem types to write new questions, answer choices and explanations with AI. Oven Note sets its own topic mix for mock exams.
+
+[Sources by year and question breakdown (Korean)](_reference/written.md)
+
+The video and screenshots include some practice questions from an earlier version.
+
+### Practical materials
+
+The illustrations are AI-generated study examples. The practical guides draw on Q-Net’s published 2026 tasks for [pastry](https://www.q-net.or.kr/cst006.do?artlSeq=5250954&brdId=Q006&code=1204&id=cst00602) and [bread](https://www.q-net.or.kr/cst006.do?artlSeq=5250955&brdId=Q006&code=1204&id=cst00602). On exam day, follow the task sheet and examiner’s instructions.
 
 ## License
 

@@ -35,7 +35,7 @@ export function Written() {
           {study.session?.type === 'mock' && study.session.done &&
             <a className="link center" href="#quiz">최근 모의고사 결과 보기<ChevronRight/></a>}
         </section>
-        <p className="caption">필기 {pool.length}문제는 직접 만든 연습문제입니다. 해설에서 참고 자료를 확인할 수 있어요.</p>
+        <p className="caption">큐넷 출제기준과 2022~2026년 복원 모의고사의 주제를 참고해 AI로 만든 연습문제 {pool.length}개예요. 해설에서 참고 자료를 확인할 수 있어요.</p>
       </div>
     </div>
   </div>

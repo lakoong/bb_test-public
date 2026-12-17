@@ -10,7 +10,7 @@ import { formulas } from '../src/data/formulas'
 import { practical } from '../src/data/practical'
 import {
   answer, bank, byId, clock, dateKey, elapsed, emptyLog, expiry, initial,
-  makeQuiz, questionAt, rate, saveTask, schema, selectDaily, streak, submit, taken,
+  makeQuiz, questionAt, rate, saveTask, schema, selectDaily, selectMock, streak, submit, taken,
   tasks, totals, tracks, weekOf, wrong,
 } from '../src/study'
 import type { Data, Session, Study } from '../src/study'
@@ -50,13 +50,16 @@ function mock(track: Track = 'p'): Study & { session: Session } {
 describe('종목별 학습 자료', () => {
   it.each(tracks)('%s 문항마다 고유한 ID와 질문, 서로 다른 보기 네 개와 해설이 있다', track => {
     const pool = bank[track]
-    expect(pool.length).toBeGreaterThanOrEqual(100)
-    expect(new Set(pool.map(q => q.prompt.trim())).size).toBe(pool.length)
+    expect(pool).toHaveLength(180)
+    const prompts = Object.values(byId).map(q => q.prompt.replace(/\s+/g, ''))
+    expect(new Set(prompts).size).toBe(560)
+    expect(pool.map(q => q.id)).toEqual(Array.from({length:180}, (_,i) => track + (101+i)))
     expect(new Set(pool.map(q => q.id)).size).toBe(pool.length)
     for (const q of pool) {
       expect(q.id).toMatch(new RegExp('^' + track + '[1-9][0-9]*$'))
       expect(q.origin).toEqual({kind:'practice',year:null,round:null})
-      expect(q.reviewed).toBe('2026-12-15')
+      expect(q.reviewed).toBe('2026-12-17')
+      expect(q.version).toBe(1)
       expect(q.reference[0].trim()).toBeTruthy()
       expect(new URL(q.reference[1]).protocol).toBe('https:')
       expect(byId[q.id]).toEqual(q)
@@ -65,6 +68,41 @@ describe('종목별 학습 자료', () => {
       for (const value of [q.category, q.prompt, ...q.answers, q.why]) {
         expect(value.trim().length, q.id).toBeGreaterThan(0)
       }
+    }
+  })
+
+  it('배합 계산 48문항의 정답을 기준량과 단위에 맞춰 다시 계산한다', () => {
+    // 257~280번 순서. 해설의 결과를 읽지 않고 각 문제의 조건으로 계산한다.
+    const p = [
+      (180 * 0.5 + 36) + 'g', 120 / 80 + '배', 1500 * 70 * 56 / 10000 + 'g',
+      480 * 625 / 600 + 'g', 2 * 160 * (18/12)**2 + 'g', 400 * 35 / 100 + 'g',
+      1100 * 60 / 220 + 'g', (60/600*100).toFixed(1) + '%, ' + (60/660*100).toFixed(1) + '%',
+      2 * (40 + 70) + 'g', 600 - 600*50/60 + 'g', 240*(40-20)/(100-40) + 'g',
+      (2000*90*96/10000).toLocaleString('ko-KR') + 'g', (750/0.75).toLocaleString('ko-KR') + 'g', 210 / 1050 * 100 + '%',
+      (18*240 + 3680)/40 + '원', 9600/(20-4) + '원', 4*9 - 6*4 + 'kcal 감소',
+      270 / (3*9) + 'g', (850-500)/500*100 + '%', Math.min(400*60/150, 560*60/240) + '개',
+      210*2/3 - 120 + 'g', Math.floor(Math.min(97/2, 350/7)) + '쌍',
+      200*85/68 + 'g', Math.ceil(54/12)*12 - 54 + '개',
+    ]
+    const b = [
+      1200*68/100 - 750 + 'g', 420*65/35 + 'g',
+      '밀가루 ' + (1000-360*2/3) + 'g, 물 ' + (650-360/3) + 'g',
+      18*100/1.8 - 800 + 'g', 70*45*2/175 + 'g', 600*100/1200 + '%',
+      1500*2*9/100 + 'g', 640*15/40 + 'g', 26*4-27-24-25-6 + '℃',
+      4+2 + '℃ 낮춘다', 27-(26+23+20+6)/3 + '℃ 낮다', 4*1 + 2 + '℃',
+      (3600-450*4)/75 + '개', (2700-145*12)/6 + 'g', 2*20*10*9/4 + 'g',
+      'A가 ' + (1350/300-1680/400).toFixed(1) + 'cm³/g 크다', (350*4.8).toLocaleString('ko-KR') + 'cm³',
+      (14-8)/8*100 + '%', (4000*98*90/10000).toLocaleString('ko-KR') + 'g', 500-3440/8 + 'g',
+      270*90/36*1.2 + 'g', Math.ceil(80*7/0.96) + 'g', 75*12*4/100 + 'kcal',
+      70 - 40*60/100 + '%',
+    ]
+    for (const track of tracks) {
+      const answers = track === 'p' ? p : b
+      expect(answers).toHaveLength(24)
+      answers.forEach((value, i) => {
+        const id = track + (257+i)
+        expect(byId[id].answers[0], id).toBe(value)
+      })
     }
   })
 
@@ -157,16 +195,44 @@ describe('반복 학습', () => {
     const pool = bank.p.slice(0, 10)
     let study = initial().p
     for (const q of pool.slice(0, 6)) study = practice(study, q.id, 2)
-    study = practice(study, 'p7', 0)
+    study = practice(study, pool[6].id, 0)
     const selected = selectDaily(pool, study, dateKey(start), 6)
     expect(new Set(selected).size).toBe(6)
     expect(selected.filter(id => !study.marks[id])).toHaveLength(3)
-    expect(selected).not.toContain('p7')
+    expect(selected).not.toContain(pool[6].id)
     expect(selectDaily(pool, study, dateKey(start), 12).sort()).toEqual(pool.map(q => q.id).sort())
   })
 })
 
 describe('60문제 모의고사', () => {
+  it.each(tracks)('%s 새 모의고사 세 번은 유형별 비중을 지키고 예전 문항이나 중복 없이 180개를 다룬다', track => {
+    const data = initial()
+    const oldId = track + '1'
+    data[track] = practice(data[track], oldId, 2)
+    data[track].bookmarks = [oldId]
+    const seen = new Set<string>()
+    for (let round = 0; round < 3; round++) {
+      const ids = selectMock(bank[track], data[track])
+      expect(ids).toHaveLength(60)
+      const counts: Record<string, number> = {}
+      for (const id of ids) {
+        expect(seen.has(id)).toBe(false)
+        seen.add(id)
+        const category = byId[id].category
+        counts[category] = (counts[category] ?? 0) + 1
+      }
+      expect(counts).toEqual({
+        '재료 과학':13, [track === 'p' ? '제과 이론' : '제빵 이론']:10,
+        '제조 공정':14, '위생 관리':15, '배합 계산':8,
+      })
+      data[track] = submit({ ...data[track], session:makeQuiz('mock', ids, start) }, start)
+    }
+    expect(seen).toEqual(new Set(bank[track].map(q => q.id)))
+    expect(readBackup(JSON.parse(JSON.stringify(data)))).toEqual(data)
+    expect(data[track].marks[oldId].last).toBe(2)
+    expect(selectMock(bank[track], data[track])).toHaveLength(60)
+  })
+
   it('제출 전 답을 바꿀 수 있고 미응답은 오답으로 한 번만 채점한다', () => {
     const exam = mock()
     const [first, skipped, third] = exam.session.rows
@@ -277,6 +343,9 @@ describe('실기 기록과 백업', () => {
     }
     expect(schema.safeParse({ ...initial(), version: 3 }).success).toBe(false)
     invalid(d => { d.p.bookmarks = ['b1'] })
+    invalid(d => { d.p.bookmarks = ['b101'] })
+    invalid(d => { d.b.bookmarks = ['b281'] })
+    invalid(d => { d.p.session = makeQuiz('practice', ['p101'], start); d.p.session.rows[0].rev = 2 })
     invalid(d => { d.b.bookmarks = ['b1', 'b1'] })
     invalid(d => { d.p.days['2026-02-29'] = { ...emptyDay(), total: 1, correct: 0, practical: 0 } })
     invalid(d => { d.p.days['2026-12-31'] = { ...emptyDay(), total: 1, correct: 2, practical: 0 } })

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { bank, dateKey, expiry, initial, key, makeQuiz, selectDaily, shuffle, submit, tracks } from './study'
+import { bank, dateKey, expiry, initial, key, makeQuiz, selectDaily, selectMock, submit, tracks } from './study'
 import type { Data, Mode, Question, Study } from './study'
 import { oldKey, readBackup } from './storage'
 import type { Track } from './types'
@@ -115,7 +115,7 @@ export function Provider({ children }: { children: ReactNode }) {
       : '진행 중인 필기 세트를 종료할까요? 채점한 기록은 남고 미제출 모의고사 답안은 사라집니다.'
     if (current && !current.done && !window.confirm(message)) return
     if (type === 'mock' && !window.confirm('60분 동안 60문제를 풉니다. 화면을 나가도 시간이 흐르며 종료 시 자동 채점합니다. 시작할까요?')) return
-    const selection = ids ?? (type === 'mock' ? shuffle(pool.map(q => q.id)).slice(0,60)
+    const selection = ids ?? (type === 'mock' ? selectMock(pool, study)
       : selectDaily(pool, study, dateKey(), 10))
     if (!selection.length) return
     const session = makeQuiz(type, selection)
