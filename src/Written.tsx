@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, CircleCheck, CircleX, Clock3, ExternalLink, RotateCcw, Timer } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, CircleCheck, CircleX, Clock3, ExternalLink, RotateCcw, Share2, Timer } from 'lucide-react'
+import { Sheet } from './Access'
+import { ResultCard } from './Share'
 import { answer, byId, clock, dateKey, expiry, labels, names, questionAt, rate, selectDaily, submit, taken, toggle, wrong } from './study'
 import type { Day, Question, Session, Slot } from './study'
 import { go, useStudy } from './store'
@@ -109,7 +111,8 @@ export function Review() {
 }
 
 function Results({s}: {s: Session}) {
-  const { start } = useStudy()
+  const { start, track } = useStudy()
+  const [sharing, setSharing] = useState(false)
   const misses = wrong(s)
   const n = s.rows.length
   const score = rate(n - misses.length, n)
@@ -124,7 +127,11 @@ function Results({s}: {s: Session}) {
         <a href="#home" className="secondary">홈으로</a>
         <button className="primary" onClick={() => start('review', misses.length ? misses : s.rows.map(r => r.id))}><RotateCcw/>{misses.length ? '오답만 다시 풀기' : '다시 풀기'}</button>
       </div>
+      <button className="link resultShare" onClick={() => setSharing(true)}><Share2/>결과 이미지 공유</button>
     </section>
+    {sharing && <Sheet title="결과 이미지 공유" close={() => setSharing(false)}>
+      <ResultCard track={names[track]} mode={labels[s.type]} score={score} correct={n - misses.length} total={n}/>
+    </Sheet>}
     <div className="spread"><h2>문제 해설</h2>{!!misses.length && <button className="link" onClick={() => setAll(!all)}>{all ? '오답만 보기' : '전체 보기'}</button>}</div>
     <ReviewList ids={all ? s.rows.map(r => r.id) : misses} session={s}/>
   </div>

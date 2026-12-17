@@ -1,0 +1,40 @@
+.accessBar,.updateNotice,.offlineLabel,.installed {display:flex;align-items:center}
+.accessBar {gap:22px;margin-top:10px}
+.accessBar+.homeSection {margin-top:18px}
+.accessBar .link,.resultShare {min-height:44px}
+.shareLink {margin-left:auto}
+.offlineLabel,.installed {gap:5px;font-size:14px;color:var(--sub);font-weight:600}
+.offlineLabel svg,.installed svg {width:17px;height:17px}
+.offlineLabel.ready,.installed {color:var(--success)}
+.updateNotice {margin-top:16px;gap:15px;background:var(--light);padding:6px 16px;border-radius:14px;justify-content:space-between}
+.updateNotice p {font-size:15px;color:var(--body)}
+.updateNotice button {flex:none}
+.accessSheet {width:min(440px,92vw);text-align:left}
+.devices {margin-top:16px;display:grid;grid-template-columns:1fr 1fr}
+.devices button {padding-inline:4px;font-size:14px}
+dialog ol {margin:16px 0;padding-left:21px;font-size:15px;line-height:1.65;color:var(--body)}
+dialog ol li+li {margin-top:6px}
+dialog ol li::marker {color:var(--deep);font-weight:700}
+.offlineHelp {margin-top:16px;background:var(--soft);padding:14px;border-radius:13px}
+.offlineHelp p {font-size:14px}
+.appShare img {display:block;width:min(212px,100%);margin:15px auto 0}
+.appShare .link {margin-top:0}
+.publicUrl {user-select:all;-webkit-user-select:all;background:var(--soft);border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;margin-top:10px}
+.accessSheet .actions>* {padding-inline:6px}
+.resultShare {margin:12px auto 0}
+.resultCard {display:block;width:min(100%,49dvh);margin:12px auto;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:540px) {
+  .accessBar {display:grid;grid-template-columns:1fr auto;gap:0 6px;margin:10px 3px 0}
+  .installLink {justify-self:start;align-items:flex-start;padding-top:5px}
+  .offlineLabel {font-size:12px}
+  .accessBar .offlineLabel {margin-top:-18px;pointer-events:none;width:max-content}
+  .accessBar .offlineLabel svg {width:14px;height:14px}
+  .shareLink {grid-column:2;grid-row:1/3}
+  .devices button {font-size:13px}
+  .updateNotice {padding:10px 12px}
+  .updateNotice p {font-size:14px}
+}
+@media(max-width:360px) {
+  .accessSheet .actions>* {font-size:14px}
+  .devices button {font-size:12px}
+}

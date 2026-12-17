@@ -5,6 +5,7 @@ import type { Day } from './study'
 import { readBackup } from './storage'
 import { ReviewList } from './Written'
 import { go, useStudy } from './store'
+import { AccessSettings, HomeTools } from './Access'
 
 const featured = { p: ['p06','p01','p11','p17'], b: ['b09','b07','b13','b19'] }
 export function Photo({id}: {id: string}) {
@@ -64,6 +65,7 @@ export function Home() {
       </section>
       <Weekly/>
     </div>
+    <HomeTools/>
     <section className="homeSection">
       <h2>빠른 학습</h2>
       <div className="quickGrid">{links.map(({name,text,icon: Icon,tile,action}) =>
@@ -227,8 +229,7 @@ export function Options({ close }: {close: () => void}) {
       }}/>
     </div>
     <div role="status">{message}</div>
-    <h3>홈 화면에 추가하기</h3>
-    <p>아이폰·아이패드는 Safari 공유 메뉴에서, 갤럭시는 Chrome 메뉴에서 ‘홈 화면에 추가’를 선택하세요. 오프라인 학습은 HTTPS 또는 이 PC의 localhost에서 앱을 한 번 불러온 뒤 지원돼요. 같은 와이파이로 접속할 때는 PC 서버를 켜 두세요.</p>
+    <AccessSettings/>
     <h3>학습 자료</h3>
     <p>필기 200문제는 AI로 만든 창작 연습문제입니다. 기출 연도와 회차가 없으며, 해설에 참고 자료를 표시합니다. 실기 안내는 2026년 공개문제를 바탕으로 정리했습니다. 품목 이미지는 AI로 만든 예시이며 시험에서는 당일 문제지와 감독위원의 지시를 따르세요.</p>
     <a href={sources[track]} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 큐넷 공개문제<ExternalLink/></a>

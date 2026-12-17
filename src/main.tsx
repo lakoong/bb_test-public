@@ -6,7 +6,9 @@ import { names, streak, tasks, tracks } from './study'
 import { Home, Records, Options } from './Overview'
 import { Written, Review, Quiz } from './Written'
 import { Practice, Workshop } from './Practice'
+import { AccessProvider } from './Access'
 import './styles.css'
+import './access.css'
 
 const pages = [
   { key: 'home', label: '홈', icon: House, view: Home },
@@ -62,7 +64,4 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<Provider><App/></Provider>)
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => console.warn('오프라인 저장을 사용할 수 없습니다.'))
-}
+createRoot(document.getElementById('root')!).render(<Provider><AccessProvider><App/></AccessProvider></Provider>)

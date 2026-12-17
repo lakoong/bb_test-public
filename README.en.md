@@ -60,9 +60,23 @@ In [practical training](https://lakoong.github.io/bb_test-public/#practice), sel
 
 - Records stay in the browser you’re using. The hosted site, a local server, other devices and different browsers do not sync. Changing the address, port or home screen app can also change which records you see.
 - Before switching devices or clearing site data, open **설정 → 내보내기** (Settings → Export). The JSON file includes both tracks and your notes. Keep it private. **가져오기** (Import) replaces existing records and accepts older backups up to 16 MB.
-- Close old tabs after updating. Entries added in stale tabs will not merge. If automatic saving fails, export before closing.
-- Once the first load and offline cache installation finish, reopen the [home page](https://lakoong.github.io/bb_test-public/) and tap **이어 풀기** (Resume). If reloading a quiz offline fails, open the home page directly. This works on HTTPS and on the PC’s `localhost`. External references need internet access. A phone using the PC’s plain HTTP address cannot reopen the app offline.
-- Add the app to your home screen using [Safari on iPhone or iPad](https://support.apple.com/guide/iphone/iphea86e5236/ios) or [Chrome on Android](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid).
+- When a new version is ready, tap **업데이트** (Update) on the home screen after your study session. If you still see an older version, close all Oven Note tabs and the home screen app, then reopen it. Edits in separate tabs do not merge. If saving fails, export your records before closing.
+
+### Add Oven Note to your home screen
+
+Open the [free app](https://lakoong.github.io/bb_test-public/) or scan the QR code below. Tap **오븐노트 설치하기** (Install Oven Note).
+
+[<img src="public/oven-note-qr.png" width="164" alt="Open Oven Note on your phone">](https://lakoong.github.io/bb_test-public/)
+
+- On [iPhone or iPad](https://support.apple.com/guide/iphone/iphea86e5236/ios), open Safari and choose **Share → Add to Home Screen**. Turn on **Open as Web App** if available, then tap **Add**.
+- On [Android](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid), tap **지금 설치하기** (Install now) if offered, or look for the install or home screen option in Chrome’s menu.
+- Open the browser or home screen app you plan to use while online. Wait for **오프라인 사용 가능** (Ready offline) before disconnecting. You can reopen quizzes and practical tasks offline. Reference links need internet access. The PC’s `localhost` also supports offline study. A phone using the PC’s plain HTTP address does not.
+
+### Study with friends
+
+Tap **친구에게 공유** (Share with a friend) on the home screen to copy the public app link or save the QR code. The link contains no study records. After a quiz, tap **결과 이미지 공유** (Share results) to preview and save an image with your track, score and number of correct answers. Supported devices also offer direct sharing.
+
+For feedback and bug reports, open **설정** (Settings) and tap [의견 보내기 · 오류 제보](https://github.com/lakoong/bb_test-public/issues/new). You need a GitHub account to submit a public issue. Leave out personal information and backup files.
 
 ## Run locally
 

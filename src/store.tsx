@@ -40,6 +40,7 @@ function expire(study: Study, at: number) {
 }
 interface Store {
   data: Data
+  storageWarning: boolean
   track: Track
   study: Study
   now: number
@@ -133,7 +134,7 @@ export function Provider({ children }: { children: ReactNode }) {
     set(next)
     go('home')
   }
-  return <StudyContext.Provider value={{data, study, track, now, pool, update, start, restore,
+  return <StudyContext.Provider value={{data, study, track, now, pool, update, start, restore, storageWarning: !!error || legacyChanged,
     switchTrack: t => set(prev => ({...prev, track: t}))}}>
     {error && <aside className="error" role="alert">{error}</aside>}
     {!error && legacyChanged && <aside className="error" role="alert">이전 버전 탭의 추가 기록은 여기에 합쳐지지 않아요. 이전 탭에서 내보낸 뒤 그 탭을 닫아 주세요.</aside>}

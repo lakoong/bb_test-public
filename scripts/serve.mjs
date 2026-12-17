@@ -22,7 +22,7 @@ if (args.length > 1 || args.some(arg => !['--open', '--tunnel', '--preview'].inc
 const appPolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 const appFiles = new Set([
   '/index.html', '/sw.js', '/manifest.webmanifest', '/sprout.svg', '/icon-192.png',
-  '/icon-512.png', '/bread.webp', '/oven-mascot.webp', '/pastry.webp', '/pretendard-license.txt',
+  '/icon-512.png', '/bread.webp', '/oven-mascot.webp', '/pastry.webp', '/pretendard-license.txt', '/oven-note-qr.png',
   '/lab/p.webp', '/lab/b.webp', '/lab/states.webp', '/lab/process.webp', '/lab/extra.webp',
 ])
 const builtAsset = /^\/assets\/(?:index-[\w-]{8}\.(?:js|css)|PretendardVariable-[\w-]{8}\.woff2)$/

@@ -18,11 +18,11 @@ for (const path of await readdir('dist', {recursive:true, withFileTypes:true})) 
   files.push(name.slice(5))
   hash.update(name).update(await readFile(name))
 }
-const version = hash.digest('hex').slice(0,16)
 const worker = `const prefix = 'oven-note:' + self.registration.scope + ':'
-const cacheName = prefix + '${version}'
+const cacheName = prefix + '__VERSION__'
 const files = ${JSON.stringify(files)}
 const scope = self.registration.scope
+const basePath = new URL(scope).pathname
 self.addEventListener('install', event => event.waitUntil(
   caches.open(cacheName).then(cache => cache.addAll(files.map(file => new Request(new URL(file, scope),{cache:'reload'}))))
 ))
@@ -31,13 +31,25 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   await Promise.all(names.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
   await self.clients.claim()
 })()))
+self.addEventListener('message', event => {
+  if (event.data === 'APPLY_UPDATE') event.waitUntil(self.skipWaiting())
+  if (event.data !== 'CHECK_OFFLINE' || !event.ports[0]) return
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName)
+    const urls = new Set((await cache.keys()).map(request => request.url))
+    return files.every(file => urls.has(new URL(file, scope).href))
+  })().then(ready => event.ports[0].postMessage(ready), () => event.ports[0].postMessage(false)))
+})
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || !url.href.startsWith(scope)) return
-  const relative = url.href.slice(scope.length).split('?')[0] || 'index.html'
+  // A quiz fragment is part of the app route, never the name of a cached file.
+  const relative = url.pathname.slice(basePath.length) || 'index.html'
   if (!files.includes(relative)) return
-  event.respondWith(caches.open(cacheName).then(cache => cache.match(new URL(relative, scope))).then(hit => hit || fetch(event.request)))
+  event.respondWith(caches.open(cacheName).then(cache => cache.match(new URL(relative, scope)))
+    .catch(() => undefined).then(hit => hit || fetch(event.request)))
 })
 `
-await writeFile('dist/sw.js', worker)
+const version = hash.update(worker).digest('hex').slice(0,16)
+await writeFile('dist/sw.js', worker.replace('__VERSION__', version))
 console.log('Offline bundle', version, files.length, 'files')

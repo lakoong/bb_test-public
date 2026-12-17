@@ -160,6 +160,14 @@ test('오프라인 재접속과 유형별 필기', async ({page,context}) => {
   await button(page,'5문제').click()
   await button(page,'5문제 풀기').click()
   await expect(page.locator('.tag')).toHaveText('배합 계산')
+  await page.locator('.choice').first().click()
+  const session = (await read(page)).p.session
+  await page.reload()
+  await expect(page.locator('.explain')).toBeVisible()
+  expect((await read(page)).p.session).toEqual(session)
+  await page.goto('/?from=home#p06')
+  await page.reload()
+  await expect(page.locator('h1')).toContainText('마드레느')
   await checkWidth(page)
 })
 
