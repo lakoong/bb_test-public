@@ -1,11 +1,58 @@
 const prefix = 'oven-note:' + self.registration.scope + ':'
-const cacheName = prefix + '2c7d1a4e3f63efb5'
-const files = ["bread.webp","icon-192.png","icon-512.png","index.html","manifest.webmanifest","oven-mascot.webp","oven-note-qr.png","pastry.webp","pretendard-license.txt","sprout.svg","lab/b.webp","lab/extra.webp","lab/p.webp","lab/process.webp","lab/states.webp","assets/index-Do4CVGl5.css","assets/index-TtXm2Mo1.js","assets/PretendardVariable-CJuje-Rk.woff2"]
+const cacheName = prefix + 'daf01eb5c82ef628'
+const digests = {
+  "assets/OvenNoteSans-CVhq1uwn.woff2": "H5BiAUsevBblBGO6zW4arcDssrUtixbNba29YZ/b8S4=",
+  "assets/index-CsLi6NO9.js": "BIGTNJ+Oy4rO5Qc8agQXoSMoCW5pxb3vQloraZiF3Kg=",
+  "assets/index-Dwd954eh.css": "L5sxQFz4HD2pzgh2LplFVklZiPFq3RsMtLgMl0cOsLs=",
+  "bread.webp": "ftyBmQwuNqvXbvD9A0aB3SG73mX+6mJdRLHppIoe4I4=",
+  "icon-192.png": "lWILzE8LBCwyN6wE/ZqYMocmA/jpDP9ZBmHej0pXqMA=",
+  "icon-512.png": "5+9ulQCUQI1smldbJ9OYeI6Qcf06DqoVK9kigTDcoE0=",
+  "index.html": "oPIJ6l+2rfc7R/0c13EtpBdLH3OnvRP+N5YA74duOgE=",
+  "lab/b.webp": "Sjv3SSifX/u2q0srXLsaHq90d7Vrs+p99yQE4RhvdkI=",
+  "lab/extra.webp": "ioU1oy1afOb4CLY3q5RMtd7W2OpocA7JcYqacQHi8cE=",
+  "lab/p.webp": "X7MEgJM7zb8kADq4c7KA6p7P5c7osIH9GaI3TjMHn1E=",
+  "lab/process.webp": "6agyvejfu7ByxSwpJyONzZwXm+5M7wYevQevC8dhRjU=",
+  "lab/states.webp": "F68zb7GxIbijzmqjcORZa44hvXiVnru85L5a592Io4k=",
+  "manifest.webmanifest": "kGMB9xk8fZ0hlxObPI4GtDWZyiAdb/+Bv/NvVXXVm0U=",
+  "oven-mascot.webp": "yXdHrygjhoqvxwGDEE1IpvLu1Xz4TuXEpMlKW0X/AlY=",
+  "oven-note-qr.png": "JIndvv+IIOXeXA2i+n29yHXmuRqISm6pzJ+KpVKGWGs=",
+  "pastry.webp": "ISoTlW3EuVAhpTFU0McP8mMPppNr0V0mibKcMB0uCrY=",
+  "pretendard-license.txt": "gunIpLIDJh8Q3boSlkItZJFP89S3vYoSiW0D8PCI1wo=",
+  "sprout.svg": "F5yfAyEylwbCiezuMJtg+o+0fGyYEkWlz5L67YisOEM="
+}
+const files = Object.keys(digests)
 const scope = self.registration.scope
 const basePath = new URL(scope).pathname
-self.addEventListener('install', event => event.waitUntil(
-  caches.open(cacheName).then(cache => cache.addAll(files.map(file => new Request(new URL(file, scope),{cache:'reload'}))))
-))
+
+async function matches(response, file) {
+  if (!response || response.status !== 200 || response.redirected) return false
+  const bytes = await response.clone().arrayBuffer()
+  const hash = await crypto.subtle.digest('SHA-256', bytes)
+  return btoa(String.fromCharCode(...new Uint8Array(hash))) === digests[file]
+}
+
+async function prepare(file, previous) {
+  const url = new URL(file, scope).href
+  // Unversioned URLs can change between builds. Reuse only verified bytes.
+  for (const cache of previous) {
+    const saved = await cache.match(url)
+    if (await matches(saved, file)) return [url, saved]
+  }
+  // Reuse first-paint resources from the browser's HTTP cache, even if expired.
+  let response = await fetch(url, {cache:'force-cache'})
+  if (await matches(response, file)) return [url, response]
+  response = await fetch(url, {cache:'reload'})
+  if (!await matches(response, file)) throw new Error('Offline file mismatch: ' + file)
+  return [url, response]
+}
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const names = (await caches.keys()).filter(key => key.startsWith(prefix) && key !== cacheName)
+  const previous = await Promise.all(names.map(key => caches.open(key)))
+  const entries = await Promise.all(files.map(file => prepare(file, previous)))
+  const cache = await caches.open(cacheName)
+  await Promise.all(entries.map(([url, response]) => cache.put(url, response)))
+})()))
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const names = await caches.keys()
   await Promise.all(names.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
