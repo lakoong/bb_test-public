@@ -1,0 +1,93 @@
+<p align="right"><a href="README.md" lang="ko">한국어</a> · <strong>English</strong></p>
+
+[![Oven Note · Open the Korean baking and pastry exam study app](_docs/oven-note.png)](https://lakoong.github.io/bb_test-public/)
+
+<p align="center">
+  <strong><a href="https://lakoong.github.io/bb_test-public/">Open app</a></strong> · <a href="_docs/Oven-Note-Education-v2.mp4">30s demo</a> · <a href="https://x.com/lakoongJJ/status/2133168091047817608">Watch on X</a>
+</p>
+
+**Oven Note** helps students prepare for Korea’s pastry and bread baking certification exams. Take a quiz on the way to class, then use the same phone to check ingredient weights and time each step at the workbench. The app is **in Korean**. Each track keeps its own progress and notes. No installation or account required.
+
+## Which meringue is overwhipped?
+
+![AI illustrations of three whisks. A has a long, drooping trail, B has a smooth peak, and C has grainy clumps.](_docs/meringue.png)
+
+<details>
+<summary><strong>Reveal the answer and why</strong></summary>
+
+**C.** The foam has lost its gloss and started to clump. A forms a long, loose trail. B holds a smooth peak. Different recipes call for different peaks, so stop the mixer, lift the whisk and check both shape and sheen.
+
+Open [practical training](https://lakoong.github.io/bb_test-public/#practice) and choose **제과기능사** (pastry) → **상태 비교** (compare stages). For dough texture and the first rise, switch to **제빵기능사** (bread) and open **상태 비교** again.
+
+</details>
+
+## 200 practice questions and 40 practical tasks
+
+[![Three mobile screens showing the daily quiz and weekly activity, an explanation of how proteins trap air in egg whites, and the bread task library.](_docs/study.png)](https://lakoong.github.io/bb_test-public/)
+
+| Where to start | What to try |
+| --- | --- |
+| [Home · 홈](https://lakoong.github.io/bb_test-public/) | Tap **문제 풀기** for 10 questions drawn from 100 per track. The quiz mixes new items with those due for review. Each answer comes with an explanation and a reference. |
+| [Written practice · 필기 학습](https://lakoong.github.io/bb_test-public/#written) | Pick a topic and how many questions to answer or take a 60-question, 60-minute mock exam. You can revise answers before submitting. 36 correct answers earn 60 points. |
+| [Review · 복습 노트](https://lakoong.github.io/bb_test-public/#review) | Retry missed questions. A correct answer clears an item from the list. Bookmarks stay until you remove them. |
+| [History · 학습 기록](https://lakoong.github.io/bb_test-public/#records) | Pick a date to see completed tasks and repeat mistakes, then retry just the questions missed that day. |
+| [Practical training · 실기 연습](https://lakoong.github.io/bb_test-public/#practice) | Explore 20 tasks per track with formulas and illustrated steps. Quiz yourself on task requirements or time a randomly drawn mock exam. |
+
+### Try a baker’s percentage at the bench
+
+In [practical training](https://lakoong.github.io/bb_test-public/#practice), select **제빵기능사** (bread) → **품목 도감** (task library) → **식빵(비상스트레이트법)** (pan bread). Open **배합표** (formula) and tap **중량 가리기** (hide weights). With 1,200 g of bread flour and water at 63% of the flour weight, how much water do you need?
+
+<details>
+<summary>Check your calculation</summary>
+
+**1,200 g × 0.63 = 756 g.** Tap **확인** beside **물** (water) to reveal the answer. Check off each ingredient as you weigh it. Some formulas round the weights, so use the amounts printed on the actual exam sheet.
+
+</details>
+
+<details>
+<summary>Resuming a session, timing a task and reading your history</summary>
+
+- Each track can hold one written session and one review session at a time. Starting a replacement keeps graded results but discards unsubmitted mock exam answers.
+- The written exam clock keeps running when you close the tab. If time runs out, unanswered questions count as incorrect and the result is recorded at the deadline.
+- The practical timer includes weighing in the total time. The formula distinguishes initial weighing from ingredients weighed separately. Pause manually for the examiner’s check. There is no background alarm.
+- In regular practice, check all six steps and tap **연습 완료 기록하기** to record a completion. Notes and counts survive another attempt. Leaving a practical mock exam ends it, so save the result to your notes first.
+- History shows ten study days at a time. Weeks start on Monday. Practice answers count on the day you answer, exams on submission or expiry, and practical tasks when you record completion. Dates follow your device’s local time.
+- Two wrong answers followed by a correct one on the same day count as three attempts, one correct and two incorrect. Progress counts one distinct question. It leaves your mistakes list. Older records that contain only daily totals cannot show individual mistakes.
+
+</details>
+
+## Saving progress and studying offline
+
+- Records stay in the browser you’re using. The hosted site, a local server, other devices and different browsers do not sync. Changing the address, port or home screen app can also change which records you see.
+- Before switching devices or clearing site data, open **설정 → 내보내기** (Settings → Export). The JSON file includes both tracks and your notes. Keep it private. **가져오기** (Import) replaces existing records and accepts older backups up to 16 MB.
+- Close old tabs after updating. Entries added in stale tabs will not merge. If automatic saving fails, export before closing.
+- Once the first load and offline cache installation finish, reopen the [home page](https://lakoong.github.io/bb_test-public/) and tap **이어 풀기** (Resume). If reloading a quiz offline fails, open the home page directly. This works on HTTPS and on the PC’s `localhost`. External references need internet access. A phone using the PC’s plain HTTP address cannot reopen the app offline.
+- Add the app to your home screen using [Safari on iPhone or iPad](https://support.apple.com/guide/iphone/iphea86e5236/ios) or [Chrome on Android](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid).
+
+## Run locally
+
+Use Node.js 22.12 or newer and npm. On Windows, download the repository and double-click [start.cmd](start.cmd) to install dependencies, build the app and open the connection screen. From a terminal, run these commands in the repository root.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Open the [local app](http://localhost:4173/) on your PC or scan the QR code on the [connection screen](http://localhost:4173/connect) with a phone on the same network. If it won’t connect, check guest Wi-Fi isolation and the PC’s local IP address. No internet port forwarding is needed. Keep the PC and terminal running. Press `Ctrl+C` to stop.
+
+The server reads the built files in `dist/` at startup. Rebuild and restart after changing code. See the [development and reference guide in Korean](_docs/README.md) for the verification steps and sources.
+
+## Credits and learning materials
+
+The creator built Oven Note with GPT-6.3 Astra. [Watch the walkthrough on X](https://x.com/lakoongJJ/status/2133168091047817608) to see a quiz answer lead into a practical exercise.
+
+All 200 written questions are original AI-generated practice items. They have no past exam year or session number. The illustrations are AI-generated study examples. The practical guides draw on Q-Net’s published 2026 tasks for [pastry](https://www.q-net.or.kr/cst006.do?artlSeq=5250954&brdId=Q006&code=1204&id=cst00602) and [bread](https://www.q-net.or.kr/cst006.do?artlSeq=5250955&brdId=Q006&code=1204&id=cst00602). On exam day, follow the task sheet and examiner’s instructions.
+
+## License
+
+The [PolyForm Noncommercial License 1.0.0](LICENSE) allows noncommercial use, modification and distribution. Commercial use requires separate permission from the copyright holder. Include the license text or official link and the required notice when redistributing.
+
+Required Notice: Copyright (c) 2026 JaeHoJeong
+
+[The Pretendard font](public/pretendard-license.txt) and third-party packages retain their own licenses. Q-Net and other referenced materials belong to their respective rights holders.
