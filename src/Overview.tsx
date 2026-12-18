@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Bookmark, BookOpenText, Check, ChevronDown, ChevronRight, Clock3, Download, ExternalLink, FilePenLine, NotebookPen, Timer, Upload, X, Zap } from 'lucide-react'
-import { dateKey, emptyLog, labels, names, rate, saveTask, sources, taken, tasks, totals, weekOf } from './study'
+import { activeSet, available, dateKey, emptyLog, labels, names, rate, saveTask, sources, taken, tasks, totals, weekOf } from './study'
 import type { Day } from './study'
 import { readBackup } from './storage'
 import { ReviewList } from './Written'
@@ -45,8 +45,8 @@ function Weekly() {
 }
 export function Home() {
   const { study, track, start } = useStudy()
-  const active = study.session && !study.session.done ? study.session : null
-  const n = Object.values(study.marks).filter(m => m.last !== 0).length
+  const active = activeSet(study.session)
+  const n = Object.keys(study.marks).filter(id => available(id) && study.marks[id].last !== 0).length
   const links = [
     { name: '유형별 문제 풀이', text: '과목별로 집중 학습', icon: FilePenLine, tile: 'studyTile', action: () => go('written') },
     { name: '실전 모의고사', text: '60문제 · 60분', icon: Timer, tile: 'examTile', action: () => active?.type === 'mock' ? go('quiz') : start('mock') },
@@ -58,7 +58,7 @@ export function Home() {
         <div className="heroText">
           <span className="heroTag"><Zap size={15} fill="currentColor"/>{active ? '이어서 학습' : '데일리 퀴즈'}</span>
           <h2>{active ? labels[active.type] : <>오늘의 필기 <em>10문제</em></>}</h2>
-          <p>{active ? names[track] + ' · ' + taken(active) + ' / ' + active.rows.length + '문제 풀이' : '매일 조금씩, 필기 실력을 쌓아보세요.'}</p>
+          <p>{active ? names[track] + ' · ' + taken(active) + ' / ' + active.rows.length + '문제 풀이' : '연습문제를 풀고 틀린 문제만 다시 보세요.'}</p>
           <button className="primary" onClick={() => active ? go('quiz') : start('daily')}>{active ? '이어 풀기' : '문제 풀기'}<ArrowRight/></button>
         </div>
         <img className="mascot" src="./oven-mascot.webp" alt="" fetchPriority="high"/>
@@ -96,6 +96,7 @@ export function Home() {
 function DayDetail({ day }: { day: Day }) {
   const { start } = useStudy()
   const ids = Object.keys(day.misses).sort((a,b) => day.misses[b].count - day.misses[a].count)
+  const practice = ids.filter(available)
   const products = Object.entries(day.completed)
   const old = day.legacy
   return <div className="dayDetail stack compact">
@@ -110,7 +111,7 @@ function DayDetail({ day }: { day: Day }) {
     {ids.length ? <>
       <div className="spread reviewHead">
         <strong>틀린 문제 {ids.length}개</strong>
-        <button className="primary" onClick={() => start('review', ids)}>이날 오답 다시 풀기<ArrowRight/></button>
+        {!!practice.length && <button className="primary" onClick={() => start('review', practice)}>이날 오답 다시 풀기<ArrowRight/></button>}
       </div>
       <ReviewList ids={ids} misses={day.misses}/>
     </> : day.total > 0 && day.total === day.correct && <p className="caption">이날 푼 문제를 모두 맞혔어요.</p>}
@@ -233,7 +234,8 @@ export function Options({ close }: {close: () => void}) {
     <div role="status">{message}</div>
     <AccessSettings/>
     <h3>학습 자료</h3>
-    <p>필기 {pool.length}문제는 큐넷 출제기준과 2022~2026년으로 표시된 복원 모의고사의 주제·유형을 참고해 AI로 만들었습니다. 상시 CBT 필기 문제는 비공개이며 모의고사의 유형별 문항 수는 오븐노트가 정했습니다.</p>
+    <p>현재 종목의 필기 {pool.length}문제는 큐넷 출제기준에 맞춰 AI로 새로 만든 비공식 연습문제예요. 배합 계산과 이론을 복습할 수 있도록 모의고사의 유형별 문항 수도 직접 정했어요.</p>
+    <a href="https://github.com/lakoong/bb_test-public/blob/main/_reference/written.md" target="_blank" rel="noreferrer" className="link"><BookOpenText/>문제 제작 방법과 교재 이용 조건<ExternalLink/></a>
     <a href={'https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=' + (track === 'p' ? '7892' : '7893') + '&jmInfoDivCcd=B0'} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 큐넷 출제기준<ExternalLink/></a>
     <p>실기 안내는 2026년 공개문제를 바탕으로 정리했습니다. 품목 이미지는 AI로 만든 예시이며 시험에서는 당일 문제지와 감독위원의 지시를 따르세요.</p>
     <a href={sources[track]} target="_blank" rel="noreferrer" className="link"><BookOpenText/>{names[track]} 실기 공개문제<ExternalLink/></a>

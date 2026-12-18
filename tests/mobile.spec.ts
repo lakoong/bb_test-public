@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { oldKey } from '../src/storage'
-import { byId, key, questionAt } from '../src/study'
+import { byId, initial, key, questionAt } from '../src/study'
 import type { Data } from '../src/study'
 
 const button = (p: Page, name: string) => p.getByRole('button', {name, exact:true})
@@ -21,7 +21,7 @@ test('반복 학습, 오답 제거, 북마크와 종목별 진도', async ({page
   await button(page,'문제 풀기').click()
   await expect(page.locator('.choice')).toHaveCount(4)
   const row = (await read(page)).p.session!.rows[0]
-  expect(Number(row.id.slice(1))).toBeGreaterThan(100)
+  expect(Number(row.id.slice(1))).toBeGreaterThan(280)
   await button(page,'문제 북마크').click()
   await page.locator('.choice').nth(row.order.indexOf(2)).click()
   await expect(page.locator('.incorrect')).toHaveCount(1)
@@ -154,7 +154,7 @@ test('오프라인 재접속과 유형별 필기', async ({page,context}) => {
     await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   }
   await visit(page,'필기 학습')
-  await expect(page.getByText(/복원 모의고사의 주제/)).toContainText('180개')
+  await expect(page.getByText(/비공식 연습문제/)).toContainText('180개')
   await expect(button(page,'전체 180문제')).toBeEnabled()
   await checkWidth(page)
   await button(page,'20문제').click()
@@ -219,6 +219,42 @@ test('날짜별 오답 재도전 중 모의고사 보존과 만료 후 자동 �
   expect(result.review?.rows[0]).toMatchObject({id:row.id,pick:3})
   await page.getByText('채점된 모의고사 보기').click()
   await expect(page.locator('.result')).toContainText('미응답 59문제')
+  await checkWidth(page)
+})
+
+test('이전 101~280번의 오답과 북마크는 기록으로 남고 새 풀이와 섞이지 않는다', async ({page}) => {
+  const saved = initial()
+  const at = Date.now() - 7200000
+  saved.p.marks.p101 = {attempts:1,correct:0,chain:0,due:'2026-12-17',last:2,at,rev:1}
+  saved.p.days['2026-12-17'] = {total:1,correct:0,practical:0,completed:{},
+    misses:{p101:{count:1,last:2,rev:1}}}
+  saved.p.bookmarks = ['p101','p280','p281']
+  saved.p.session = {type:'mock',started:at,index:0,done:false,
+    rows:Array.from({length:60},(_,i) => ({id:'p'+(101+i),order:[1,3,0,2],pick:2,rev:1,attempt:0}))}
+  await page.evaluate(([k,v])=>localStorage.setItem(k,v),[key,JSON.stringify(saved)])
+  await page.goto('/#quiz')
+  await page.reload()
+  await expect(page.getByText('이전 실전 모의고사 기록')).toBeVisible()
+  expect(await read(page)).toEqual(saved)
+  await checkWidth(page)
+  await page.getByRole('link',{name:'새 연습문제 보기'}).click()
+  await visit(page,'복습 노트')
+  await page.getByText('제공이 끝난 문제 1개 · 기록 보기').click()
+  await expect(page.getByText(/p101 · 누적/)).toBeVisible()
+  await expect(page.getByRole('button',{name:/다시 풀기/})).toHaveCount(0)
+  await button(page,'북마크 3').click()
+  await button(page,'1문제 다시 풀기').click()
+  await expect(page.locator('h1')).toContainText(byId.p281.prompt)
+  const current = await read(page)
+  expect(current.p.session).toEqual(saved.p.session)
+  expect(current.p.marks).toEqual(saved.p.marks)
+  expect(current.p.bookmarks).toEqual(saved.p.bookmarks)
+  expect(current.p.review?.rows.map(row=>row.id)).toEqual(['p281'])
+  await page.getByRole('link',{name:'나가기',exact:true}).click()
+  await visit(page,'필기 학습')
+  page.once('dialog',dialog => dialog.dismiss())
+  await button(page,'10문제 풀기').click()
+  expect((await read(page)).p.session).toEqual(saved.p.session)
   await checkWidth(page)
 })
 

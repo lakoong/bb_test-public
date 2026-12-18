@@ -1,18 +1,15 @@
 import { pastry, pastrySources } from './data/pastry'
 import { bread, breadSources } from './data/bread'
-import { pastryExtra, pastryNext } from './data/pastryNext'
-import { breadExtra, breadNext } from './data/breadNext'
-import { breadSafety, pastrySafety, safetyExtra } from './data/safetyNext'
-import { breadMath, pastryMath } from './data/calculations'
+import { pastryRefs, pastryPractice } from './data/pastryNext'
+import { breadRefs, breadPractice } from './data/breadNext'
+import { breadHygiene, pastryHygiene, hygieneRefs } from './data/safetyNext'
+import { breadMath, pastryMath, mathRefs } from './data/calculations'
 import { practical } from './data/practical'
 import { previous } from './data/revisions'
 import type { Item } from './types'
 
 export const tasks = Object.fromEntries(practical.map(task => [task.id, task]))
 export const tracks = ['p', 'b'] as const
-
-type Origin = { kind: 'practice', year: null, round: null }
-  | { kind: 'official' | 'reconstructed', year: number, round: string }
 
 export type Question = {
   id: string
@@ -21,7 +18,7 @@ export type Question = {
   prompt: string
   answers: string[]
   why: string
-  origin: Origin
+  origin: { kind: 'practice', year: null, round: null }
   reference: [label: string, url: string]
   reviewed: string
 }
@@ -36,11 +33,16 @@ function questions(items: Item[], references: Record<string, [string, string]>, 
 
 // Only this pool can start a new daily set, practice or mock exam.
 export const bank = {
-  p: questions([...pastryNext, ...pastrySafety, ...pastryMath],
-    {...pastrySources, ...pastryExtra, ...safetyExtra}, '2026-12-17'),
-  b: questions([...breadNext, ...breadSafety, ...breadMath],
-    {...breadSources, ...breadExtra, ...safetyExtra}, '2026-12-17'),
+  p: questions([...pastryPractice, ...pastryHygiene, ...pastryMath],
+    {...pastryRefs, ...hygieneRefs, ...mathRefs}, '2026-12-18'),
+  b: questions([...breadPractice, ...breadHygiene, ...breadMath],
+    {...breadRefs, ...hygieneRefs, ...mathRefs}, '2026-12-18'),
 }
+
+// IDs 101–280 were issued once (revision 1). Backups retain their scores and
+// selected indices, but this edition contains no text for those IDs.
+export const retired = (id: string) => /^[pb](?:10[1-9]|1[1-9]\d|2[0-7]\d|280)$/.test(id)
+export const available = (id: string) => Object.hasOwn(byId, id)
 
 // Saved rows, bookmarks and past mistakes still refer to the original IDs and choices.
 const archived = [
@@ -51,6 +53,7 @@ export const byId = Object.fromEntries([...archived, ...bank.p, ...bank.b].map(q
 
 // A selected index always refers to the choices shown at grading time.
 export function questionAt(id: string, version: number): Question {
+  if (!available(id)) throw new Error('제공이 종료되었거나 알 수 없는 문제예요.')
   const q = byId[id]
   if (version === q.version) return q
   if (version !== 1 || !previous[id]) throw new Error('지원하지 않는 문항 버전입니다.')

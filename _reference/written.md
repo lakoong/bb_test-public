@@ -1,38 +1,56 @@
-# 필기 연습문제의 설계 근거
+# 필기 연습문제의 구성과 참고 자료
 
-오븐노트의 필기 360문항은 AI를 활용해 새로 작성한 연습문제다. [큐넷의 공개 범위](https://www.q-net.or.kr/anc002.do?gSite=Q&id=anc00203)를 2026년 12월 17일에 확인했다. 제과·제빵기능사 상시 CBT의 공식 시험지와 정답은 2022~2026년 모두 비공개여서 분석에 사용하지 않았다.
+**제과 180문항, 제빵 180문항**을 휴대폰에서 풀고 틀린 문제를 복습하도록 구성했습니다. 2026년 12월 18일 개정한 비공식 학습 자료입니다. 문제와 해설은 AI를 활용해 한국어로 새로 작성했습니다. 실제 시험의 문항이나 정답을 제공하지 않습니다.
 
-아래 연도는 모두CBT가 복원 모의고사에 붙인 표시다. 실제 시험의 날짜·회차·출제 빈도는 이 자료만으로 알 수 없다.
+## 학습 범위
 
-## 연도별로 확인한 내용
+큐넷 [제과기능사](https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7892&jmInfoDivCcd=B0)와 [제빵기능사](https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7893&jmInfoDivCcd=B0)의 2026~2027년 출제기준과 취득 방법을 확인했습니다. 과자류와 빵류의 재료·제조·위생관리를 구분하고, 계산 연습은 별도로 묶었습니다. [큐넷 공개 범위](https://www.q-net.or.kr/anc002.do?gSite=Q&id=anc00203)에 따라 두 종목의 상시 CBT 필기 시험지와 정답은 공개되지 않습니다. 실기 공개문제는 실기 연습용입니다.
 
-두 종목에서 2022~2026년의 1회로 표시된 복원 모의고사를 한 세트씩 골랐다. 매번 같은 번호(1~4, 23, 28, 33, 38, 43, 48, 53, 58번)에서 주제와 풀이 유형을 확인했다. 표본은 총 10세트 120문항이다. 자료 앞부분에는 위생·법규, 뒷부분에는 제조 공정이 모여 있어 표본 빈도를 시험 비중으로 쓰지 않았다. 원문·선택지·정답·해설은 저장하지 않았다. 표의 링크에서 각 자료를 확인할 수 있다.
+문제 번호 앞의 `p`는 제과, `b`는 제빵입니다. 유형별 개수는 오븐노트가 정한 연습용 배분입니다. 실제 시험의 출제 빈도를 뜻하지 않습니다.
 
-| 표시 연도 | 제과에서 살펴본 주제와 판단 | 제빵에서 살펴본 주제와 판단 |
-| --- | --- | --- |
-| 2022 | [첨가물과 유지의 역할, 비중 측정, 롤 균열과 슈 팽창의 원인, 머랭 구분](https://www.moducbt.com/exam/pdf/28002) | [위해요소 관리, 산패와 포장, 냉동·직접 반죽법 비교, 발효실과 오븐 조건 진단](https://www.moducbt.com/exam/pdf/28012) |
-| 2023 | [표시와 이물 관리, 유화제·열량, 반죽 온도와 볼 긁기, 휴지 목적과 마감재 선택](https://www.moducbt.com/exam/pdf/28000) | [첨가물 안전성, 당과 지질 구분, 흡수율, 분할 뒤 순서, 효모량과 시간 관계](https://www.moducbt.com/exam/pdf/28010) |
-| 2024 | [위생관리, 회분과 단백질 변성, 기포 형성, 도넛·파이의 유지 관리와 장식 도구](https://www.moducbt.com/exam/pdf/27998) | [표시·포장 조건, 유지 산화, 팬 부피로 분할량 산출, 믹싱 완료와 발효 판단](https://www.moducbt.com/exam/pdf/28008) |
-| 2025 | [위해요소 관리, 효소, 비중과 배합 비교, 시폰 냉각, 푸딩 응고와 크림의 부피 변화](https://www.moducbt.com/exam/pdf/27996) | [이물·보관, 변패 구분, 직접법과 중종법, 숙성 정도 및 둥글리기와 굽기 결함](https://www.moducbt.com/exam/pdf/28006) |
-| 2026 | [보존료, 밀 단백질, 배합 조정과 팬 용량 계산, 쿠키 분류와 초콜릿 표면 결함](https://www.moducbt.com/exam/pdf/27994) | [위해요소, 글루텐·산화·포장, 흡수율과 반죽법 선택, 발효 종료 및 굽기 불량 진단](https://www.moducbt.com/exam/pdf/28004) |
-
-## 출제기준과 대조한 방법
-
-- 2022년은 [제과](https://www.q-net.or.kr/cst006.do?artlSeq=5205256&brdId=Q006&code=1202&gSite=Q&id=cst00602)와 [제빵](https://www.q-net.or.kr/cst006.do?artlSeq=5205257&brdId=Q006&code=1202&gId=&gSite=Q&id=cst00602)의 2020~2022년 기준에 속한다. [공단의 2022년 안내](https://hrdc.hrdkorea.or.kr/hrdc/183921)에 따라 계량·저장·위생은 공통 개념을 다루되 제품과 제조 공정은 분리했다.
-- 큐넷 [제과기능사](https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7892&jmInfoDivCcd=B0)와 [제빵기능사](https://www.q-net.or.kr/crf005.do?id=crf00503s02&jmCd=7893&jmInfoDivCcd=B0)에는 2023~2025년판과 2026~2027년판이 따로 있다. 현재 과자류 또는 빵류의 재료·제조·위생관리 범위를 기준으로 삼았다. 과거 법규 수치나 업체의 정답을 그대로 적용하지 않았다.
-- 제과는 같은 부피에서 무게가 달라지는 원리부터 팬에 채울 양을 역산하는 응용까지, 제빵은 수분 배합부터 발효 상태와 완제품 결함을 연결하는 응용까지 연습하게 했다. 정답의 근거는 앱에서 각 문항의 해설과 함께 제공한다.
-
-## 앱에서 사용하는 구성
-
-각 종목의 180문항은 독립적으로 작성한 AI 연습문제다. 제과 ID는 p, 제빵은 b로 시작한다. 다음 비율은 개념과 현장 판단을 고루 연습하도록 정한 자체 배분이다.
-
-| 학습 유형 | ID 번호 | 종목별 문항 | 모의고사 1회 |
+| 유형 | 종목별 번호 | 한 종목의 문제 수 | 모의고사 한 번 |
 | --- | --- | ---: | ---: |
-| 재료 과학 | 101~139 | 39 | 13 |
-| 종목별 이론 | 140~169 | 30 | 10 |
-| 제조 공정 | 170~211 | 42 | 14 |
-| 위생 관리와 저장 | 212~256 | 45 | 15 |
-| 배합 계산 | 257~280 | 24 | 8 |
+| 재료 과학 | 281~319 | 39 | 13 |
+| 제과 이론 또는 제빵 이론 | 320~349 | 30 | 10 |
+| 제조 공정 | 350~391 | 42 | 14 |
+| 위생 관리 | 392~436 | 45 | 15 |
+| 배합 계산 | 437~460 | 24 | 8 |
 | 합계 | | 180 | 60 |
 
-새로운 학습 세트와 모의고사에는 101~280번만 사용한다. 1~100번은 중단한 세트, 기존 오답과 북마크 등 학습 기록을 열 때 필요하다. 누적 풀이 횟수는 유지하고 필기 진도는 새 문제 기준으로 센다.
+## 해설의 근거
+
+해설 아래 **참고 자료**를 누르면 해당 장이나 논문, 법령을 확인할 수 있습니다. 문제에 제시한 상황, 가상의 수치와 오답 선택지는 학습을 위해 만들었습니다. 해외 자료의 실험 조건과 온도는 국내 시험의 의무 기준으로 쓰지 않았습니다. 법령 문항은 국내 조문을 우선합니다.
+
+### 개방 교재
+
+아래 네 권은 The BC Cook Articulation Committee가 집필하고 BCcampus가 2015년에 발행했습니다. 앞의 세 권에는 © 2015 go2HR, 마지막 교재에는 © 2015 BC Cook Articulation Committee가 표시되어 있습니다. 별도 표시된 부분을 제외한 본문은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)으로 제공됩니다. 해당 개념을 한국어 사례와 연습문제로 다시 구성했고 교재의 사진·표·문제는 수록하지 않았습니다.
+
+- [Understanding Ingredients for the Canadian Baker](https://opentextbc.ca/ingredients/)에서 밀가루·설탕·유지·달걀·효모 등 재료의 기능을 확인했습니다.
+- [Modern Pastry and Plated Dessert Techniques](https://opentextbc.ca/modernpastryandplateddesserts/)에서 제과 재료의 취급과 제조 공정을 확인했습니다.
+- [Food Safety, Sanitation, and Personal Hygiene](https://opentextbc.ca/foodsafety/)에서 입고·저장, 교차오염 방지와 위생관리 원칙을 확인했습니다.
+- [Basic Kitchen and Food Service Management](https://opentextbc.ca/basickitchenandfoodservicemanagement/)에서 [배합 환산과 베이커스 퍼센트](https://opentextbc.ca/basickitchenandfoodservicemanagement/chapter/convert-and-adjust-recipes-and-formulas/), [측정 단위](https://opentextbc.ca/basickitchenandfoodservicemanagement/chapter/units-of-measurement/), [수율](https://opentextbc.ca/basickitchenandfoodservicemanagement/chapter/yield-testing/)을 확인했습니다.
+
+### 개방 강의와 논문
+
+각 저자의 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 본문에서 원리를 확인해 한국어 예시와 해설로 풀어 썼습니다. 별도 라이선스의 이미지와 인용 자료는 사용하지 않았습니다. 출처 표시는 저자가 앱을 검수하거나 보증한다는 뜻이 아닙니다.
+
+- 제과 · Christoph Silow, Emanuele Zannini, Claudia Axel, Markus C. E. Belz, Elke K. Arendt (2017). [Optimization of Fat-Reduced Puff Pastry Using Response Surface Methodology](https://www.mdpi.com/2304-8158/6/2/15).
+- 제과 · Eugenia Ayebea Asamoah, Alain Le-Bail, Anthony Oge, Delphine Queveau, Olivier Rouaud, Patricia Le-Bail (2023). [Impact of Baking Powder and Leavening Acids on Batter and Pound Cake Properties](https://www.mdpi.com/2304-8158/12/5/946).
+- 제과 · Xiao-Yan Liu, Wei Chen, Cheng-Tao Wang (2023). [Effect of Lipase and Phospholipase A1 on Foaming and Batter Properties of Yolk Contaminated Egg White](https://www.mdpi.com/2304-8158/12/6/1289).
+- 제빵 · Peter Reinhart, Micah Vandegrift, Kelsey Dufresne (2020). [The Fundamentals of Bread Baking Science](https://fermentology.pubpub.org/pub/6sewpglr/release/2). [저자 표기](https://fermentology.pubpub.org/pub/6sewpglr/download/pdf#page=1).
+- 제빵 · Gamze Yazar (2023). [Wheat Flour Quality Assessment by Fundamental Non-Linear Rheological Methods: A Critical Review](https://www.mdpi.com/2304-8158/12/18/3353).
+- 제빵 · T. Alpers, R. Kerpes, M. Frioli, A. Nobis, K. I. Hoi, A. Bach, M. Jekle, T. Becker (2021). [Impact of Storing Condition on Staling and Microbial Spoilage Behavior of Bread and Their Contribution to Prevent Food Waste](https://www.mdpi.com/2304-8158/10/1/76).
+- 제빵 · Yulia Borsuk, Lindsay Bourré, Kasia McMillin, Elaine Sopiwnyk, Stuart Jones, Adam Dyck, Linda Malcolmson (2021). [Impact of Ferment Processing Parameters on the Quality of White Pan Bread](https://www.mdpi.com/2076-3417/11/21/10203).
+
+### 국내 규정
+
+위생 문항은 국가법령정보센터의 [식품위생법](https://www.law.go.kr/법령/식품위생법) 제2·3·4·8·45·46조, [시행령](https://www.law.go.kr/법령/식품위생법시행령) 제21조, [시행규칙](https://www.law.go.kr/법령/식품위생법시행규칙) 제49조의 조문을 참고했습니다. [저작권법 제7조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029423769)는 법령 본문에 관한 규정입니다. 해설서나 제3자가 작성한 문제에는 별도 권리가 있을 수 있습니다.
+
+## 예전 기록과의 관계
+
+2026년 12월 17일판(종목별 101~280번)은 복원 모의고사 10세트 120문항의 주제와 유형을 참고했던 별도 자료입니다. 이번에는 그 문제와 복원 자료를 새 문항의 작성 근거로 사용하지 않았습니다. 해당 번호의 문제·보기·해설은 현재 앱에서 제외했습니다. 기록을 가져와도 예전 답을 새 문제에 연결하지 않습니다.
+
+- 101~280번은 누적 풀이·오답·북마크 기록만 유지합니다. 이 번호가 들어 있는 세트는 이어 풀 수 없고 미제출 모의고사는 자동 채점하지 않습니다.
+- 초기 1~100번은 과거 기록과 복습 호환용이며 현행 360문항에 포함되지 않습니다. 위 출처 목록은 281~460번에 적용됩니다.
+
+오류나 권리 관련 우려가 있으면 [공개 이슈](https://github.com/lakoong/bb_test-public/issues/new)에 종목과 유형, 공개된 출처와 간단한 사유만 알려 주세요. 비공개 시험문제나 개인정보는 올리지 마세요.

@@ -1,9 +1,9 @@
-import { byId } from './catalog'
+import { available, byId, retired } from './catalog'
 import type { Question } from './catalog'
 import { emptyDay } from './storage'
 import type { Log, Mode, Session, Slot, Study } from './storage'
 
-export { bank, byId, questionAt, tasks, tracks } from './catalog'
+export { available, bank, byId, questionAt, retired, tasks, tracks } from './catalog'
 export type { Question } from './catalog'
 export { emptyLog, initial, key, schema } from './storage'
 export type { Data, Day, Log, Mode, Session, Slot, Study } from './storage'
@@ -42,6 +42,8 @@ export const rate = (correct: number, n: number) => n ? Math.round(100 * correct
 export const taken = (s: Session) => s.rows.filter(r => r.pick !== null).length
 export const wrong = (s: Session) => s.rows.filter(r => r.pick !== 0).map(r => r.id)
 export const expiry = (s: Session) => s.started + 3600000
+export const retiredSet = (s: Session | null) => !!s?.rows.some(row => retired(row.id))
+export const activeSet = (s: Session | null) => s && !s.done && !retiredSet(s) ? s : null
 export const elapsed = (t: Log['timer'], now: number) => t.elapsed + (t.started === null ? 0 : Math.max(now - t.started, 0))
 export function clock(ms: number, hours = false) {
   const seconds = Math.ceil(Math.max(0, ms) / 1000)
@@ -84,6 +86,7 @@ export function selectMock(pool: Question[], study: Study) {
 }
 
 export function makeQuiz(type: Mode, ids: string[], now = Date.now()): Session {
+  if (!ids.every(available)) throw new Error('현재 풀 수 있는 문제만 선택해 주세요.')
   return {
     type, started: now, index: 0, done: false,
     rows: shuffle(ids).map(id => ({ id, rev: byId[id].version, attempt: 0, order: shuffle([0, 1, 2, 3]), pick: null })),
@@ -107,8 +110,8 @@ function addMark(study: Study, row: Session['rows'][number], now: number) {
 }
 
 export function answer(study: Study, index: number, pick: number, now = Date.now(), slot: Slot = 'session'): Study {
-  const s = study[slot]
-  if (!s || s.done || index !== s.index || !Number.isInteger(pick) || pick < 0 || pick > 3) return study
+  const s = activeSet(study[slot])
+  if (!s || index !== s.index || !Number.isInteger(pick) || pick < 0 || pick > 3) return study
   const mock = s.type === 'mock'
   if (mock && expiry(s) <= now) return submit(study, expiry(s))
   if (!mock && s.rows[index].pick !== null) return study
@@ -123,8 +126,8 @@ export function answer(study: Study, index: number, pick: number, now = Date.now
   return next
 }
 export function submit(study: Study, now = Date.now(), slot: Slot = 'session'): Study {
-  const s = study[slot]
-  if (!s || s.done || (s.type !== 'mock' && taken(s) !== s.rows.length)) return study
+  const s = activeSet(study[slot])
+  if (!s || (s.type !== 'mock' && taken(s) !== s.rows.length)) return study
   const finished = { ...s, done: true }
   const next = { ...study, [slot]: finished }
   if (s.type === 'mock') {

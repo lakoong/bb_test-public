@@ -23,7 +23,9 @@ Open [practical training](https://lakoong.github.io/bb_test-public/#practice) an
 
 ## 360 practice questions and 40 practical tasks
 
-Each track has **180 AI-written practice questions**. Starting with a fresh record, take three consecutive mock exams in the same track without practicing between them. Each exam gives you 60 different questions, so you cover the whole set without repeats. [See how the questions were written](#how-were-the-questions-written).
+Each track has **180 practice questions written with AI assistance**. Oven Note does not provide questions from past written exams or reconstructions of specific exam sessions. [See how the questions were written](#how-were-the-questions-written).
+
+Starting with a fresh record, take three consecutive mock exams in the same track without practicing between them. Each exam gives you 60 different questions, so you cover the whole set without repeats.
 
 [![Three mobile screens showing the daily quiz and weekly activity, an explanation of how proteins trap air in egg whites, and the bread task library.](_docs/study.png)](https://lakoong.github.io/bb_test-public/)
 
@@ -49,7 +51,8 @@ In [practical training](https://lakoong.github.io/bb_test-public/#practice), sel
 <details>
 <summary>Resuming a session, timing a task and reading your history</summary>
 
-- Updates preserve past mistakes, bookmarks and unfinished sets. Lifetime totals include earlier attempts. Progress covers only the 180 current questions in each track.
+- **Question update** — Items 101–280 in each track, added on December 17, 2026, have been retired. You cannot resume or repeat these sets. Unsubmitted mock exams from that edition will not be graded automatically. Scores, mistake counts and bookmarks keep their original IDs. Export your records in Settings before starting a replacement set.
+- Lifetime totals include earlier attempts. Progress covers the 180 current questions in each track.
 - Each track can hold one written session and one review session at a time. Starting a replacement keeps graded results but discards unsubmitted mock exam answers.
 - The written exam clock keeps running when you close the tab. If time runs out, unanswered questions count as incorrect and the result is recorded at the deadline.
 - The practical timer includes weighing in the total time. The formula distinguishes initial weighing from ingredients weighed separately. Pause manually for the examiner’s check. There is no background alarm.
@@ -101,13 +104,22 @@ The creator built Oven Note with GPT-6.3 Astra. [Watch the walkthrough on X](htt
 
 ### How were the questions written?
 
-Oven Note is an independent, unofficial study app. [Q-Net does not publish the questions or answer keys for these computer-based exams.](https://www.q-net.or.kr/anc002.do?gSite=Q&id=anc00203)
+Oven Note is an unofficial study app developed independently of the Human Resources Development Service of Korea (HRD Korea). [Q-Net’s disclosure policy](https://www.q-net.or.kr/anc002.do?gSite=Q&id=anc00203) excludes the written questions and answer keys for these two computer-based exams.
 
-We reviewed Q-Net’s exam specifications and sampled 12 questions from each of ten reconstructed mock exams on ModuCBT, one per track for each year labeled 2022–2026. We used the topics and problem types to write new questions, answer choices and explanations with AI. Oven Note sets its own topic mix for mock exams.
+Q-Net’s exam specifications define the scope. We wrote new questions, choices and explanations using concepts from openly licensed textbooks and articles, along with Korean food hygiene laws. We did not use questions from third-party test banks or reconstructed mock exams to write the current 360 items.
 
-[Sources by year and question breakdown (Korean)](_reference/written.md)
+Oven Note sets its own topic mix for review. Each explanation links to a reference for the concept or calculation. See the [question breakdown, sources and licenses (Korean)](_reference/written.md).
 
 The video and screenshots include some practice questions from an earlier version.
+
+### Third-party materials and copyright concerns
+
+The license for Oven Note’s public release **does not grant permission to copy or distribute third-party materials**. Check each source’s terms before reusing its content.
+
+- [Q-Net’s copyright notice](https://www.q-net.or.kr/rcv002.do?gSite=Q&id=rcv002_baseInfo&rcvPFlag=Y) identifies HRD Korea as the copyright holder for national technical qualification exam questions.
+- See the [source credits](_reference/written.md) for the authors and licenses of the textbooks and articles.
+
+To report a concern about wording or attribution, [open a public issue](https://github.com/lakoong/bb_test-public/issues/new) with the track, question type, a brief description and a public source link. Please omit unpublished exam questions, copies of textbook pages and personal information.
 
 ### Practical materials
 

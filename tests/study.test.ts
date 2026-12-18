@@ -53,15 +53,17 @@ describe('종목별 학습 자료', () => {
     expect(pool).toHaveLength(180)
     const prompts = Object.values(byId).map(q => q.prompt.replace(/\s+/g, ''))
     expect(new Set(prompts).size).toBe(560)
-    expect(pool.map(q => q.id)).toEqual(Array.from({length:180}, (_,i) => track + (101+i)))
+    expect(pool.map(q => q.id)).toEqual(Array.from({length:180}, (_,i) => track + (281+i)))
     expect(new Set(pool.map(q => q.id)).size).toBe(pool.length)
     for (const q of pool) {
       expect(q.id).toMatch(new RegExp('^' + track + '[1-9][0-9]*$'))
       expect(q.origin).toEqual({kind:'practice',year:null,round:null})
-      expect(q.reviewed).toBe('2026-12-17')
+      expect(q.reviewed).toBe('2026-12-18')
       expect(q.version).toBe(1)
       expect(q.reference[0].trim()).toBeTruthy()
-      expect(new URL(q.reference[1]).protocol).toBe('https:')
+      const source = new URL(q.reference[1])
+      expect(source.protocol).toBe('https:')
+      expect(['opentextbc.ca', 'www.mdpi.com', 'fermentology.pubpub.org', 'www.law.go.kr'], q.id).toContain(source.hostname)
       expect(byId[q.id]).toEqual(q)
       expect(q.answers).toHaveLength(4)
       expect(new Set(q.answers.map(a => a.trim())).size, q.id).toBe(4)
@@ -72,38 +74,61 @@ describe('종목별 학습 자료', () => {
   })
 
   it('배합 계산 48문항의 정답을 기준량과 단위에 맞춰 다시 계산한다', () => {
-    // 257~280번 순서. 해설의 결과를 읽지 않고 각 문제의 조건으로 계산한다.
+    // IDs 437–460. Compute from the quantities in the prompts, independently of the explanations.
     const p = [
-      (180 * 0.5 + 36) + 'g', 120 / 80 + '배', 1500 * 70 * 56 / 10000 + 'g',
-      480 * 625 / 600 + 'g', 2 * 160 * (18/12)**2 + 'g', 400 * 35 / 100 + 'g',
-      1100 * 60 / 220 + 'g', (60/600*100).toFixed(1) + '%, ' + (60/660*100).toFixed(1) + '%',
-      2 * (40 + 70) + 'g', 600 - 600*50/60 + 'g', 240*(40-20)/(100-40) + 'g',
-      (2000*90*96/10000).toLocaleString('ko-KR') + 'g', (750/0.75).toLocaleString('ko-KR') + 'g', 210 / 1050 * 100 + '%',
-      (18*240 + 3680)/40 + '원', 9600/(20-4) + '원', 4*9 - 6*4 + 'kcal 감소',
-      270 / (3*9) + 'g', (850-500)/500*100 + '%', Math.min(400*60/150, 560*60/240) + '개',
-      210*2/3 - 120 + 'g', Math.floor(Math.min(97/2, 350/7)) + '쌍',
-      200*85/68 + 'g', Math.ceil(54/12)*12 - 54 + '개',
+      144 / 32 * (56 - 32), Math.ceil(210*8/500)*500 - 210*8, (2340-18*55)/15,
+      1700*70/340, 750*92/100, 15*48*100/80,
+      (960-72)*100/960, 1600-375-450, Math.floor(Math.min(350/96,180/60)),
+      640*3/8, 480*75/1000, (80-6)%8,
+      (1125/5-45)*8, (3*750-1875)/1000, 36*85*100/90,
+      4.5/2, 640*105/160, 32*42/28-42,
+      (18+12)*100/(450+18+12), 7*(100+60+35+1), 1980*(3-1)/6,
+      120*5+340, (400-25)*90/225, (2000-250-70)*100/2000,
     ]
     const b = [
-      1200*68/100 - 750 + 'g', 420*65/35 + 'g',
-      '밀가루 ' + (1000-360*2/3) + 'g, 물 ' + (650-360/3) + 'g',
-      18*100/1.8 - 800 + 'g', 70*45*2/175 + 'g', 600*100/1200 + '%',
-      1500*2*9/100 + 'g', 640*15/40 + 'g', 26*4-27-24-25-6 + '℃',
-      4+2 + '℃ 낮춘다', 27-(26+23+20+6)/3 + '℃ 낮다', 4*1 + 2 + '℃',
-      (3600-450*4)/75 + '개', (2700-145*12)/6 + 'g', 2*20*10*9/4 + 'g',
-      'A가 ' + (1350/300-1680/400).toFixed(1) + 'cm³/g 크다', (350*4.8).toLocaleString('ko-KR') + 'cm³',
-      (14-8)/8*100 + '%', (4000*98*90/10000).toLocaleString('ko-KR') + 'g', 500-3440/8 + 'g',
-      270*90/36*1.2 + 'g', Math.ceil(80*7/0.96) + 'g', 75*12*4/100 + 'kcal',
-      70 - 40*60/100 + '%',
+      1350*68/100-840, 84*35*100/(100+65+2+1), 1600*65/100,
+      (1600+400)*18/1000, (240+420)*100/(300+700), 1120/28*45+100,
+      960/12-69, 560*(8-5)/8, (12500-3750-4250)/1000,
+      378*100/(12+9), 900*(19-14)/100, (3600-72)*100/3600,
+      (4200-75*24)/50, Math.ceil(145/(9*4)), 325*100/25,
+      18-6.5, 425*100/85, Math.ceil(100/(54/2))/2,
+      3*100/(3+5), (60-(4+3-1))*100/60, 450*16/(10+16+10),
+      1500*(60+18-12)/100, (4*13+2)*54/18, (5000-100)*88/100,
     ]
+    const units = {
+      p: 'g g g g g g % mL 번 g g 개 g kg g - g 개 % g g g 개 %',
+      b: 'g g g g % g g g kg g g % 개 번 g g g 배합 % % g g g g',
+    }
     for (const track of tracks) {
       const answers = track === 'p' ? p : b
+      const suffix = units[track].split(' ')
       expect(answers).toHaveLength(24)
       answers.forEach((value, i) => {
-        const id = track + (257+i)
-        expect(byId[id].answers[0], id).toBe(value)
+        const id = track + (437+i)
+        const correct = value.toLocaleString('en-US') + (suffix[i] === '-' ? '' : suffix[i])
+        expect(byId[id].answers[0], id).toBe(correct)
       })
     }
+  })
+
+  it.each(tracks)('%s 이전 180문항 기록은 보존하고 해당 번호로 다시 출제하지 않는다', track => {
+    const data = initial()
+    const ids = Array.from({length:180}, (_,i) => track+(101+i))
+    const s = data[track]
+    s.bookmarks = ids
+    s.session = { type:'mock', started:start, index:0, done:false,
+      rows:ids.slice(0,60).map(id => ({id, order:[2,1,3,0], pick:1, rev:1, attempt:0})) }
+    expect(readBackup(JSON.parse(JSON.stringify(data)))).toEqual(data)
+    expect(answer(s, 0, 0, start)).toBe(s)
+    expect(submit(s, start+hour)).toBe(s)
+    expect(() => makeQuiz('review', ids)).toThrow()
+    for (const id of ids) {
+      expect(byId[id]).toBeUndefined()
+      expect(() => questionAt(id,1)).toThrow()
+    }
+    const invalid = structuredClone(data)
+    invalid[track].session!.rows[0].rev = 2
+    expect(() => readBackup(invalid)).toThrow()
   })
 
   it('두 종목의 실기 과제마다 시간, 단계, 주의점과 배합표가 연결된다', () => {
@@ -344,8 +369,8 @@ describe('실기 기록과 백업', () => {
     expect(schema.safeParse({ ...initial(), version: 3 }).success).toBe(false)
     invalid(d => { d.p.bookmarks = ['b1'] })
     invalid(d => { d.p.bookmarks = ['b101'] })
-    invalid(d => { d.b.bookmarks = ['b281'] })
-    invalid(d => { d.p.session = makeQuiz('practice', ['p101'], start); d.p.session.rows[0].rev = 2 })
+    invalid(d => { d.b.bookmarks = ['b461'] })
+    invalid(d => { d.p.session = makeQuiz('practice', ['p281'], start); d.p.session.rows[0].rev = 2 })
     invalid(d => { d.b.bookmarks = ['b1', 'b1'] })
     invalid(d => { d.p.days['2026-02-29'] = { ...emptyDay(), total: 1, correct: 0, practical: 0 } })
     invalid(d => { d.p.days['2026-12-31'] = { ...emptyDay(), total: 1, correct: 2, practical: 0 } })

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { bank, dateKey, expiry, initial, key, makeQuiz, selectDaily, selectMock, submit, tracks } from './study'
+import { activeSet, bank, dateKey, expiry, initial, key, makeQuiz, retiredSet, selectDaily, selectMock, submit, tracks } from './study'
 import type { Data, Mode, Question, Study } from './study'
 import { oldKey, readBackup } from './storage'
 import type { Track } from './types'
@@ -35,8 +35,8 @@ function load() {
 }
 
 function expire(study: Study, at: number) {
-  const s = study.session
-  return s?.type === 'mock' && !s.done && at >= expiry(s) ? submit(study, at) : study
+  const s = activeSet(study.session)
+  return s?.type === 'mock' && at >= expiry(s) ? submit(study, at) : study
 }
 interface Store {
   data: Data
@@ -66,7 +66,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const track = data.track
   const study = data[track]
   const pool = bank[track]
-  const timed = tracks.some(t => data[t].session?.type === 'mock' && !data[t].session?.done)
+  const timed = tracks.some(t => activeSet(data[t].session)?.type === 'mock')
   const now = useClock(true, timed ? 1000 : 30000)
 
   useEffect(() => {
@@ -96,8 +96,8 @@ export function Provider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     for (const t of tracks) {
-      const s = data[t].session
-      if (s?.type === 'mock' && !s.done && now >= expiry(s)) {
+      const s = activeSet(data[t].session)
+      if (s?.type === 'mock' && now >= expiry(s)) {
         set(prev => prev[t].session === s ? { ...prev, [t]: submit(prev[t], now) } : prev)
       }
     }
@@ -110,7 +110,9 @@ export function Provider({ children }: { children: ReactNode }) {
   const start: Store['start'] = (type, ids) => {
     const slot = type === 'review' ? 'review' : 'session'
     const current = expire(study, Date.now())[slot]
-    const message = slot === 'review'
+    const message = retiredSet(current)
+      ? '이전 문제는 풀이가 종료됐어요. 새 세트로 바꾸면 미제출 답안은 사라지고 채점 기록과 북마크는 남아요. 시작할까요?'
+      : slot === 'review'
       ? '진행 중인 복습을 새 복습으로 바꿀까요? 채점한 기록과 필기 세트는 유지됩니다.'
       : '진행 중인 필기 세트를 종료할까요? 채점한 기록은 남고 미제출 모의고사 답안은 사라집니다.'
     if (current && !current.done && !window.confirm(message)) return

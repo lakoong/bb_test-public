@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { byId, tasks, tracks } from './catalog'
+import { available, byId, retired, tasks, tracks } from './catalog'
 import { formulas } from './data/formulas'
 import type { Track } from './types'
 
@@ -63,7 +63,7 @@ export type Slot = 'session' | 'review'
 
 function validStudy(track: Track, s: Study) {
   const validQuestion = (id: string, rev = 1) =>
-    id.startsWith(track) && Object.hasOwn(byId, id) && rev <= byId[id].version
+    id.startsWith(track) && (retired(id) ? rev === 1 : available(id) && rev <= byId[id].version)
   if (!s.bookmarks.every(id => validQuestion(id))) return false
   if (s.session?.type === 'review' || (s.review && s.review.type !== 'review')) return false
   for (const [id, m] of Object.entries(s.marks)) if (!validQuestion(id, m.rev)) return false

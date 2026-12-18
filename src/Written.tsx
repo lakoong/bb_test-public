@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, CircleCheck, CircleX, Clock3, ExternalLink, RotateCcw, Share2, Timer } from 'lucide-react'
 import { Sheet } from './Access'
 import { ResultCard } from './Share'
-import { answer, byId, clock, dateKey, expiry, labels, names, questionAt, rate, selectDaily, submit, taken, toggle, wrong } from './study'
+import { activeSet, answer, available, byId, clock, dateKey, expiry, labels, names, questionAt, rate, retired, retiredSet, selectDaily, submit, taken, toggle, wrong } from './study'
 import type { Day, Question, Session, Slot } from './study'
 import { go, useStudy } from './store'
 
@@ -12,8 +12,10 @@ export function Written() {
   const options = ['전체', ...new Set(pool.map(q => q.category))]
   const [n, size] = useState(10)
   const qs = pool.filter(q => category === '전체' || q.category === category)
-  const active = study.session && !study.session.done ? study.session : null
+  const active = activeSet(study.session)
   return <div className="stack">
+    <p className="caption">오븐노트가 AI를 활용해 만든 비공식 연습문제 {pool.length}개예요. 실제 필기 기출문제는 제공하지 않아요.</p>
+    {retiredSet(study.session) && <a className="link" href="#quiz">이전 필기 세트 기록 보기<ChevronRight/></a>}
     {active && <a className="resume spread" href="#quiz"><span>{labels[active.type]} 이어 풀기 · {taken(active)} / {active.rows.length}</span><ChevronRight/></a>}
     <div className="columns">
       <section className="panel box">
@@ -32,10 +34,9 @@ export function Written() {
           <h3>60문제 · 60분 · 4지선다</h3>
           <p>제한 시간 안에 답을 고르고 제출하세요. 36문제 이상 맞히면 합격 기준인 60점에 도달해요. 시간이 끝나면 자동 채점되고 미응답은 오답으로 처리됩니다.</p>
           <button className="secondary full" onClick={() => active?.type === 'mock' ? go('quiz') : start('mock')}>{active?.type === 'mock' ? '모의고사 이어 풀기' : '모의고사 시작'}<ArrowRight/></button>
-          {study.session?.type === 'mock' && study.session.done &&
+          {study.session?.type === 'mock' && study.session.done && !retiredSet(study.session) &&
             <a className="link center" href="#quiz">최근 모의고사 결과 보기<ChevronRight/></a>}
         </section>
-        <p className="caption">큐넷 출제기준과 2022~2026년 복원 모의고사의 주제를 참고해 AI로 만든 연습문제 {pool.length}개예요. 해설에서 참고 자료를 확인할 수 있어요.</p>
       </div>
     </div>
   </div>
@@ -53,10 +54,8 @@ function Save({id}: {id: string}) {
 function Reference({ q }: { q: Question }) {
   const legacy = q.version !== byId[q.id].version
   if (legacy) return <small>이전 버전의 연습문제예요. 다시 풀 때는 수정된 문제가 나와요.</small>
-  const origin = q.origin.kind === 'practice' ? '창작 연습문제'
-    : [q.origin.year + '년', q.origin.round, q.origin.kind === 'official' ? '공개 기출' : '복원 문제'].join(' ')
   return <div className="reference">
-    <small>{origin} · {q.reviewed.replaceAll('-', '.')} 검토</small>
+    <small>창작 연습문제 · {q.reviewed.replaceAll('-', '.')} 자료 확인</small>
     <a className="link" href={q.reference[1]} target="_blank" rel="noreferrer">참고 자료 · {q.reference[0]}<ExternalLink/></a>
   </div>
 }
@@ -64,7 +63,8 @@ function Reference({ q }: { q: Question }) {
 type ListProps = { ids: string[], session?: Session, misses?: Day['misses'] }
 export function ReviewList({ ids, session, misses }: ListProps) {
   const { study } = useStudy()
-  return <div className="stack compact">{ids.map(id => {
+  const history = ids.filter(retired)
+  return <div className="stack compact">{ids.filter(available).map(id => {
     const m = study.marks[id]
     const row = session?.rows.find(r => r.id === id)
     const miss = misses?.[id]
@@ -83,7 +83,21 @@ export function ReviewList({ ids, session, misses }: ListProps) {
         </div>
       </details>
     </div>
-  })}</div>
+  })}
+    {history.length > 0 && <details className="panel box">
+      <summary>제공이 끝난 문제 {history.length}개 · 기록 보기</summary>
+      <p className="caption">문제 내용은 더 이상 제공하지 않아요. 기존 번호와 풀이 기록은 그대로 남아 있어요.</p>
+      {history.map(id => {
+        const mark = study.marks[id]
+        const miss = misses?.[id]
+        return <div key={id} className="spread">
+          <span>{id} · {miss ? '이날 오답 ' + miss.count + '회' : mark
+            ? '누적 ' + mark.attempts + '회 풀이 · ' + mark.correct + '회 정답' : '풀이 전'}</span>
+          {study.bookmarks.includes(id) && <Save id={id}/>}
+        </div>
+      })}
+    </details>}
+  </div>
 }
 
 export function Review() {
@@ -95,12 +109,14 @@ export function Review() {
     {name:'북마크', ids: [...study.bookmarks].reverse(), info:'문제를 풀 때 북마크를 누르면 여기에 모여요.'},
   ]
   const list = tabs[tab]
-  const active = study.review && !study.review.done ? study.review : null
+  const active = activeSet(study.review)
+  const practice = list.ids.filter(available)
   return <div className="stack">
+    {retiredSet(study.review) && <a className="link" href="#review-quiz">이전 복습 세트 기록 보기<ChevronRight/></a>}
     {active && <a className="resume spread" href="#review-quiz"><span>복습 이어 풀기 · {taken(active)} / {active.rows.length}</span><ChevronRight/></a>}
     <div className="chips">{tabs.map((t,i) => <button key={i} aria-pressed={i === tab} onClick={() => change(i)}>{t.name} {t.ids.length}</button>)}</div>
     {list.ids.length ? <>
-      <div className="spread reviewHead"><p className="caption">{list.info}</p><button className="primary" onClick={() => start('review', list.ids)}>{list.ids.length}문제 다시 풀기<ArrowRight/></button></div>
+      {!!practice.length && <div className="spread reviewHead"><p className="caption">{list.info}</p><button className="primary" onClick={() => start('review', practice)}>{practice.length}문제 다시 풀기<ArrowRight/></button></div>}
       <ReviewList key={tab} ids={list.ids}/>
     </> : <section className="panel empty">
       <span className="tile studyTile"><CircleCheck/></span>
@@ -139,6 +155,15 @@ function Results({s}: {s: Session}) {
 export function Quiz({session:s}: {session: Session}) {
   const slot: Slot = s.type === 'review' ? 'review' : 'session'
   const { update, now, track, study } = useStudy()
+  if (retiredSet(s)) return <section className="narrow panel box stack">
+    <h1>이전 {labels[s.type]} 기록</h1>
+    <p>제공이 끝난 문제가 있어 이 세트는 다시 풀 수 없어요. 채점된 결과는 누적 기록에 남아요.</p>
+    <p>{s.rows.length}문제 중 {taken(s)}문제에 답했어요. {s.done
+      ? '정답 ' + (s.rows.length - wrong(s).length) + '개'
+      : '새 세트를 시작하기 전까지 선택한 답안은 백업에 남아요.'}</p>
+    <a href="#written" className="primary">새 연습문제 보기<ArrowRight/></a>
+    <a className="link" href="#records">학습 기록 보기</a>
+  </section>
   if (s.done) return <Results s={s}/>
   const mock = s.type === 'mock'
   const i = s.index
@@ -162,7 +187,7 @@ export function Quiz({session:s}: {session: Session}) {
     <div className="spread"><a className="link" href={slot === 'review' ? '#review' : '#written'}><ArrowLeft/>나가기</a><strong>{names[track]} · {labels[s.type]}</strong>
       {mock ? <span className="link countdown"><Clock3/>{clock(expiry(s) - now)}</span> : <Save id={row.id}/>}
     </div>
-    {slot === 'review' && study.session?.type === 'mock' && <a className="link center" href="#quiz">
+    {slot === 'review' && study.session?.type === 'mock' && !retiredSet(study.session) && <a className="link center" href="#quiz">
       {study.session.done ? '채점된 모의고사 보기' : '모의고사 진행 중 · ' + clock(expiry(study.session) - now)}<ChevronRight/>
     </a>}
     <section className="panel box" key={s.started + '-' + i}>
